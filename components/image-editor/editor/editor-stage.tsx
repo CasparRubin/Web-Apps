@@ -73,6 +73,7 @@ interface EditorStageProps {
   readonly displayScale: number;
   readonly toolColor: string;
   readonly toolStrokeWidth: number;
+  readonly toolFontSize: number;
   readonly toolBlurRadius: number;
   readonly toolDimOpacity: number;
   readonly toolCornerRadius: number;
@@ -90,6 +91,7 @@ export function EditorStage({
   displayScale,
   toolColor,
   toolStrokeWidth,
+  toolFontSize,
   toolBlurRadius,
   toolDimOpacity,
   toolCornerRadius,
@@ -177,6 +179,7 @@ export function EditorStage({
       imageWidth,
       imageHeight,
       strokeWidth: toolStrokeWidth,
+      fontSize: toolFontSize,
       blurRadius: toolBlurRadius,
       dimOpacity: toolDimOpacity,
       cornerRadius: toolCornerRadius,
@@ -185,6 +188,7 @@ export function EditorStage({
       imageWidth,
       imageHeight,
       toolStrokeWidth,
+      toolFontSize,
       toolBlurRadius,
       toolDimOpacity,
       toolCornerRadius,
@@ -346,11 +350,12 @@ export function EditorStage({
         const dx = pointer.x - drawStart.x;
         const dy = pointer.y - drawStart.y;
         if (Math.hypot(dx, dy) >= MIN_DRAG_SIZE_PX) {
+          // The head points at the first click; dragging pulls out the tail.
           const element = createArrowElement(
-            drawStart.x,
-            drawStart.y,
             pointer.x,
             pointer.y,
+            drawStart.x,
+            drawStart.y,
             toolColor,
             createOptions()
           );
@@ -588,10 +593,10 @@ export function EditorStage({
 
             {drawPreview && state.activeTool === "arrow" ? (
               <TaperedArrowPreview
-                x1={drawPreview.x - crop.x}
-                y1={drawPreview.y - crop.y}
-                x2={drawPreview.x - crop.x + drawPreview.width}
-                y2={drawPreview.y - crop.y + drawPreview.height}
+                x1={drawPreview.x - crop.x + drawPreview.width}
+                y1={drawPreview.y - crop.y + drawPreview.height}
+                x2={drawPreview.x - crop.x}
+                y2={drawPreview.y - crop.y}
                 color={toolColor}
                 strokeWidth={toolStrokeWidth}
               />

@@ -23,6 +23,7 @@ interface EditorCanvasProps {
   readonly displayScale: number;
   readonly toolColor: string;
   readonly toolStrokeWidth: number;
+  readonly toolFontSize: number;
   readonly toolBlurRadius: number;
   readonly toolDimOpacity: number;
   readonly toolCornerRadius: number;

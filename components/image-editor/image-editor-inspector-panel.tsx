@@ -31,6 +31,7 @@ import {
 import * as React from "react";
 
 import { ColorPicker } from "@/components/image-editor/color-picker";
+import { useAltWheel } from "@/hooks/image-editor/use-alt-wheel";
 import { STROKE_WIDTH_MIN } from "@/lib/image-editor/default-tool-sizes";
 import { elementLabel } from "@/lib/image-editor/editor-reducer";
 import { SLIDER_MAX_PX } from "@/lib/image-editor/editor-types";
@@ -40,6 +41,7 @@ import {
   formatUserZoomPercent,
   USER_ZOOM_MAX,
   USER_ZOOM_MIN,
+  USER_ZOOM_STEP,
 } from "@/lib/image-editor/stage-zoom";
 
 import type {
@@ -74,6 +76,7 @@ interface ImageEditorInspectorPanelProps {
   readonly userZoom: number;
   readonly toolColor: string;
   readonly toolStrokeWidth: number;
+  readonly toolFontSize: number;
   readonly toolBlurRadius: number;
   readonly toolDimOpacity: number;
   readonly toolCornerRadius: number;
@@ -81,6 +84,7 @@ interface ImageEditorInspectorPanelProps {
   readonly onFitToView: () => void;
   readonly onToolColorChange: (color: string) => void;
   readonly onToolStrokeWidthChange: (width: number) => void;
+  readonly onToolFontSizeChange: (fontSize: number) => void;
   readonly onToolBlurRadiusChange: (radius: number) => void;
   readonly onToolDimOpacityChange: (opacity: number) => void;
   readonly onToolCornerRadiusChange: (radius: number) => void;
@@ -104,6 +108,7 @@ function SliderNumericRow({
   sliderMax,
   step = 1,
   unit = "px",
+  isMain = false,
   onChange,
 }: {
   readonly id: string;
@@ -113,13 +118,20 @@ function SliderNumericRow({
   readonly sliderMax: number;
   readonly step?: number;
   readonly unit?: string;
+  /** The tool's main slider, which Alt+scroll changes; one per inspector. */
+  readonly isMain?: boolean;
   readonly onChange: (value: number) => void;
 }): React.JSX.Element {
   const sliderValue = Math.min(Math.max(value, min), sliderMax);
   const inputId = `${id}-input`;
 
+  useAltWheel({ enabled: isMain, value, min, max: sliderMax, step, onChange });
+
   return (
-    <div className="flex flex-col gap-1.5">
+    <div
+      className="flex flex-col gap-1.5"
+      title={isMain ? "Hold Alt and scroll to adjust" : undefined}
+    >
       <div className="flex items-center justify-between gap-2 text-xs">
         <label htmlFor={inputId} className="text-muted-foreground font-medium">
           {label}
@@ -167,6 +179,8 @@ function SliderPercentRow({
   step,
   value,
   disabled,
+  isMain = false,
+  wheelStep = step,
   onChange,
 }: {
   readonly id: string;
@@ -177,10 +191,25 @@ function SliderPercentRow({
   readonly step: number;
   readonly value: number;
   readonly disabled?: boolean;
+  /** The tool's main slider, which Alt+scroll changes; one per inspector. */
+  readonly isMain?: boolean;
+  readonly wheelStep?: number;
   readonly onChange: (value: number) => void;
 }): React.JSX.Element {
+  useAltWheel({
+    enabled: isMain && !disabled,
+    value,
+    min,
+    max,
+    step: wheelStep,
+    onChange,
+  });
+
   return (
-    <div className="flex flex-col gap-1.5">
+    <div
+      className="flex flex-col gap-1.5"
+      title={isMain ? "Hold Alt and scroll to adjust" : undefined}
+    >
       <div className="flex items-center justify-between text-xs">
         <span className="text-muted-foreground font-medium">{label}</span>
         <span className="font-mono text-[11px] tabular-nums">{valueText}</span>
@@ -264,6 +293,7 @@ export function ImageEditorInspectorPanel({
   userZoom,
   toolColor,
   toolStrokeWidth,
+  toolFontSize,
   toolBlurRadius,
   toolDimOpacity,
   toolCornerRadius,
@@ -271,6 +301,7 @@ export function ImageEditorInspectorPanel({
   onFitToView,
   onToolColorChange,
   onToolStrokeWidthChange,
+  onToolFontSizeChange,
   onToolBlurRadiusChange,
   onToolDimOpacityChange,
   onToolCornerRadiusChange,
@@ -319,6 +350,8 @@ export function ImageEditorInspectorPanel({
             <SliderPercentRow
               id="viewport-zoom"
               label="Viewport zoom"
+              isMain
+              wheelStep={USER_ZOOM_STEP}
               valueText={formatUserZoomPercent(userZoom)}
               min={USER_ZOOM_MIN}
               max={USER_ZOOM_MAX}
@@ -375,10 +408,14 @@ export function ImageEditorInspectorPanel({
                 <SliderNumericRow
                   id="prop-font-size"
                   label="Font size"
+                  isMain
                   value={selected.fontSize}
                   min={8}
                   sliderMax={128}
-                  onChange={(fontSize) => onUpdate(selected.id, { fontSize })}
+                  onChange={(fontSize) => {
+                    onToolFontSizeChange(fontSize);
+                    onUpdate(selected.id, { fontSize });
+                  }}
                 />
                 <ColorPicker
                   label="Text color"
@@ -388,6 +425,15 @@ export function ImageEditorInspectorPanel({
               </>
             ) : (
               <>
+                <SliderNumericRow
+                  id="tool-font-size"
+                  label="Font size"
+                  isMain
+                  value={toolFontSize}
+                  min={8}
+                  sliderMax={128}
+                  onChange={onToolFontSizeChange}
+                />
                 <ColorPicker
                   label="Text color"
                   value={toolColor}
@@ -416,6 +462,7 @@ export function ImageEditorInspectorPanel({
             <SliderNumericRow
               id="prop-arrow-stroke"
               label="Thickness"
+              isMain
               value={
                 selected?.type === "arrow"
                   ? selected.strokeWidth
@@ -448,6 +495,7 @@ export function ImageEditorInspectorPanel({
             <SliderNumericRow
               id="prop-border-stroke"
               label="Thickness"
+              isMain
               value={
                 selected?.type === "border"
                   ? selected.strokeWidth
@@ -495,6 +543,7 @@ export function ImageEditorInspectorPanel({
             <SliderNumericRow
               id="prop-blur-radius"
               label="Blur radius"
+              isMain
               value={
                 selected?.type === "blur" ? selected.blurRadius : toolBlurRadius
               }
@@ -540,6 +589,7 @@ export function ImageEditorInspectorPanel({
             <SliderPercentRow
               id="prop-dim-opacity"
               label="Dim strength"
+              isMain
               valueText={`${Math.round(
                 (selected?.type === "highlight"
                   ? selected.dimOpacity
@@ -832,6 +882,7 @@ function ResizeInspector({
       <SliderPercentRow
         id="resize-target-size"
         label="Max file size"
+        isMain
         valueText={formatFileSize(sliderValue)}
         min={sliderMin}
         max={sliderMax}

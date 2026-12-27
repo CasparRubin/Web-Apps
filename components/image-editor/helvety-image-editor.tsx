@@ -26,7 +26,10 @@ import { useEditorState } from "@/hooks/image-editor/use-editor-state";
 import { useResizePreview } from "@/hooks/image-editor/use-resize-preview";
 import { useSourceImage } from "@/hooks/image-editor/use-source-image";
 import { useStageFit } from "@/hooks/image-editor/use-stage-fit";
-import { getDefaultToolSizes } from "@/lib/image-editor/default-tool-sizes";
+import {
+  FONT_SIZE_BASE,
+  getDefaultToolSizes,
+} from "@/lib/image-editor/default-tool-sizes";
 import {
   DEFAULT_BLUR_RADIUS,
   DEFAULT_CORNER_RADIUS,
@@ -83,6 +86,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
   const [userZoom, setUserZoom] = React.useState(1);
   const [toolColor, setToolColor] = React.useState(DEFAULT_STROKE);
   const [toolStrokeWidth, setToolStrokeWidth] = React.useState(5);
+  const [toolFontSize, setToolFontSize] = React.useState(FONT_SIZE_BASE);
   const [toolBlurRadius, setToolBlurRadius] =
     React.useState(DEFAULT_BLUR_RADIUS);
   const [toolDimOpacity, setToolDimOpacity] =
@@ -319,6 +323,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
       source.naturalHeight
     );
     setToolStrokeWidth(defaults.strokeWidth);
+    setToolFontSize(defaults.fontSize);
   }, [source]);
 
   React.useEffect(() => {
@@ -388,6 +393,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
     userZoom,
     toolColor,
     toolStrokeWidth,
+    toolFontSize,
     toolBlurRadius,
     toolDimOpacity,
     toolCornerRadius,
@@ -395,6 +401,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
     onFitToView: resetCanvasView,
     onToolColorChange: setToolColor,
     onToolStrokeWidthChange: setToolStrokeWidth,
+    onToolFontSizeChange: setToolFontSize,
     onToolBlurRadiusChange: setToolBlurRadius,
     onToolDimOpacityChange: handleToolDimOpacityChange,
     onToolCornerRadiusChange: setToolCornerRadius,
@@ -466,6 +473,7 @@ export function HelvetyImageEditor(): React.JSX.Element {
                 displayScale={displayScale}
                 toolColor={toolColor}
                 toolStrokeWidth={toolStrokeWidth}
+                toolFontSize={toolFontSize}
                 toolBlurRadius={toolBlurRadius}
                 toolDimOpacity={toolDimOpacity}
                 toolCornerRadius={toolCornerRadius}
