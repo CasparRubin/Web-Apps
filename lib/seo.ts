@@ -224,13 +224,7 @@ export function buildProductJsonLd(product: Product): Record<string, unknown> {
           : { installUrl: actionUrl }),
         sameAs: [product.githubUrl],
         featureList: product.features,
-        ...(product.tour
-          ? {
-              screenshot: product.tour.map(
-                (item) => `${SITE_URL}${item.image.src}`
-              ),
-            }
-          : {}),
+        screenshot: product.tour.map((item) => `${SITE_URL}${item.image.src}`),
       },
       {
         "@type": "BreadcrumbList",

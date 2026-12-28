@@ -88,10 +88,10 @@ export interface Product {
   requirements?: string[];
   installationSteps?: ProductInstallStep[];
   targetAudience: string[];
-  /** The main product: leads the homepage and the catalog. Needs a `tour`. */
+  /** The main product: leads the homepage and the catalog. */
   featured?: boolean;
   /** The first item is the lead picture. */
-  tour?: readonly ProductTourItem[];
+  tour: readonly [ProductTourItem, ...ProductTourItem[]];
   /** A 1200 x 630 image for link previews. */
   shareImage?: { src: string; alt: string };
 }
@@ -784,6 +784,78 @@ export const PRODUCTS: readonly Product[] = [
       "Power Automate authors",
       "Power Apps model-driven app makers",
       "Microsoft 365 & Power Platform admins",
+    ],
+    shareImage: {
+      src: "/power-platform-configurator/share.png",
+      alt: "Power Platform Configurator over a flow in Power Automate, with New Designer selected.",
+    },
+    tour: [
+      {
+        id: "designer",
+        label: "Flow designer",
+        heading: "Open flows in the designer you want",
+        body: "Pick Classic Designer or New Designer once. Flow and run links then open that way, and the flow in front of you reloads right away.",
+        image: {
+          src: "/power-platform-configurator/designer.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "Choosing New Designer in the extension while a flow is open in the classic designer. The flow reloads in the new designer, and v3 in the address changes from false to true.",
+        video: "/power-platform-configurator/designer.mp4",
+        art: {
+          src: "/power-platform-configurator/art/designer.webp",
+          credit: "Giovanni Segantini, Ploughing, 1890",
+        },
+      },
+      {
+        id: "survey",
+        label: "Survey prompt",
+        heading: "Keep the survey out of your way",
+        body: "Microsoft can show a short survey in the classic designer. The extension turns it off in the link, unless you choose to show it.",
+        image: {
+          src: "/power-platform-configurator/survey.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "The survey prompt setting with Hide selected, over a flow in the classic designer.",
+        art: {
+          src: "/power-platform-configurator/art/survey.webp",
+          credit:
+            "Giovanni Segantini, Evening (Grazing, Alla stanga), 1886–1888",
+        },
+      },
+      {
+        id: "paused",
+        label: "Paused",
+        heading: "Pause it at any time",
+        body: "Choose Paused and links open the way Power Automate sets them. The extension stays installed for when you need it again.",
+        image: {
+          src: "/power-platform-configurator/paused.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "The extension set to Paused, over the list of flows in Power Automate.",
+        art: {
+          src: "/power-platform-configurator/art/paused.webp",
+          credit: "Giovanni Segantini, The Pumpkin Harvest, 1897",
+        },
+      },
+      {
+        id: "power-apps",
+        label: "Power Apps",
+        heading: "See the hidden parts of a form",
+        body: "In model-driven apps, show hidden tabs, sections and controls, or enable disabled ones. This changes only what you see in the browser; the security rules on the server still apply.",
+        image: {
+          src: "/power-platform-configurator/power-apps.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "The Power Apps tab of the extension with Reveal hidden elements selected.",
+        art: {
+          src: "/power-platform-configurator/art/power-apps.webp",
+          credit: "Giovanni Segantini, The Sheepshearing, 1883–1884",
+        },
+      },
     ],
   },
   {

@@ -9,8 +9,7 @@ import type { Product } from "@/lib/products";
 
 /** Homepage section for the main product: its lead screenshot and its tools. */
 export function FeaturedProduct({ product }: { product: Product }) {
-  const [lead] = product.tour ?? [];
-  if (!lead) return null;
+  const [lead] = product.tour;
   const href = `/solutions/${product.slug}`;
 
   return (
@@ -47,7 +46,7 @@ export function FeaturedProduct({ product }: { product: Product }) {
       <ProductMedia item={lead} showLabel />
 
       <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-        {product.tour?.map((item) => (
+        {product.tour.map((item) => (
           <li key={item.id}>
             <Link href={`${href}#${item.id}`} className="group block space-y-1">
               <span className="text-foreground text-sm font-medium group-hover:underline">

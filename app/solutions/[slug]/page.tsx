@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Monitor,
   Scale,
-  Sparkles,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,20 +12,18 @@ import { notFound } from "next/navigation";
 import { GitHubIcon } from "@/components/brand/helvety-mark";
 import { DownloadButtons } from "@/components/solutions/download-buttons";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
-import { ProductShowcase } from "@/components/solutions/product-showcase";
 import { ProductTour } from "@/components/solutions/product-tour";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SwissDivider } from "@/components/ui/swiss-divider";
 import { COMPANY } from "@/lib/config";
-import { getAllProducts, getProductBySlug, type Product } from "@/lib/products";
+import { getAllProducts, getProductBySlug } from "@/lib/products";
 import {
   buildPageMetadata,
   buildProductJsonLd,
   serializeJsonLd,
 } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return getAllProducts().map((product) => ({ slug: product.slug }));
@@ -72,7 +69,6 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const tour = product.tour;
   const productJsonLd = serializeJsonLd(buildProductJsonLd(product));
 
   return (
@@ -94,9 +90,7 @@ export default async function ProductDetailPage({
 
       {/* Product Hero */}
       <div className="grid items-start gap-10 lg:grid-cols-12">
-        <div
-          className={cn("space-y-6", tour ? "lg:col-span-8" : "lg:col-span-6")}
-        >
+        <div className="space-y-6 lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{product.categoryLabel}</Badge>
             <Badge variant="outline" className="font-mono text-xs font-normal">
@@ -181,17 +175,13 @@ export default async function ProductDetailPage({
             </div>
           </div>
         </div>
-
-        {tour ? null : <InteractiveDemo product={product} />}
       </div>
 
-      {tour ? (
-        <div className="mt-16 sm:mt-20">
-          <ProductTour items={tour} />
-        </div>
-      ) : null}
+      <div className="mt-16 sm:mt-20">
+        <ProductTour items={product.tour} />
+      </div>
 
-      <SwissDivider accent fade className={tour ? "my-16 sm:my-24" : "my-12"} />
+      <SwissDivider accent fade className="my-16 sm:my-24" />
 
       {/* Features & Details */}
       <div className="grid gap-12 lg:grid-cols-12">
@@ -325,20 +315,6 @@ export default async function ProductDetailPage({
             </CardContent>
           </Card>
         </aside>
-      </div>
-    </div>
-  );
-}
-
-function InteractiveDemo({ product }: { product: Product }) {
-  return (
-    <div className="space-y-3 lg:col-span-6">
-      <div className="border-border overflow-hidden rounded-xl border shadow-xs">
-        <ProductShowcase productId={product.id} />
-      </div>
-      <div className="flex items-center gap-2">
-        <Sparkles className="text-swiss-red size-3.5 shrink-0" />
-        <p className="text-muted-foreground text-xs">Interactive Demo</p>
       </div>
     </div>
   );

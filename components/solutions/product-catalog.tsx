@@ -7,7 +7,6 @@ import * as React from "react";
 import { GitHubIcon } from "@/components/brand/helvety-mark";
 import { PlatformIcons } from "@/components/solutions/platform-icons";
 import { ProductMedia } from "@/components/solutions/product-media";
-import { ProductPreview } from "@/components/solutions/product-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -94,7 +93,6 @@ function ProductSection({
 }) {
   const href = `/solutions/${product.slug}`;
   const headingId = `${product.id}-heading`;
-  const lead = product.tour?.[0];
 
   return (
     <section
@@ -167,11 +165,7 @@ function ProductSection({
         </div>
       </div>
 
-      {lead ? (
-        <ProductMedia item={lead} priority={priority} showLabel />
-      ) : (
-        <ProductPreview productId={product.id} />
-      )}
+      <ProductMedia item={product.tour[0]} priority={priority} showLabel />
     </section>
   );
 }

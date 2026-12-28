@@ -268,38 +268,11 @@
   animation: swiss-beam-ttb 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Solutions product preview micro-animations */
-@keyframes preview-soft-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-preview-pulse {
-  opacity: 1;
-}
-
-/* Catalog previews stay calm at rest and animate only on hover */
-.group:hover .preview-hover-scope .animate-preview-pulse,
-.preview-hover-scope:hover .animate-preview-pulse {
-  animation: preview-soft-pulse 2.2s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-swiss-beam-ltr,
   .animate-swiss-beam-rtl,
   .animate-swiss-beam-ttb {
     animation: none;
     opacity: 0;
-  }
-
-  .animate-preview-pulse,
-  .group:hover .preview-hover-scope .animate-preview-pulse,
-  .preview-hover-scope:hover .animate-preview-pulse {
-    animation: none;
   }
 }

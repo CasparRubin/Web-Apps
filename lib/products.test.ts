@@ -51,14 +51,14 @@ describe("Helvety product catalog", () => {
     expect(getAllProducts().filter((p) => p.featured)).toHaveLength(1);
     const featured = getFeaturedProduct();
     expect(featured?.slug).toBe("helvety-screen-tools");
-    expect(featured?.tour?.length).toBeGreaterThan(1);
+    expect(featured?.tour.length).toBeGreaterThan(1);
   });
 
   it("has every tour file in place", () => {
     const files = getAllProducts()
       .flatMap((product) => [
         product.shareImage?.src,
-        ...(product.tour ?? []).flatMap((item) => [
+        ...product.tour.flatMap((item) => [
           item.image.src,
           item.video,
           item.art?.src,
