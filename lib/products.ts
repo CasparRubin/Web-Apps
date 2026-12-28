@@ -432,7 +432,7 @@ export const PRODUCTS: readonly Product[] = [
         label: "Chat",
         heading: "Chat with a model on your device",
         body: "Ask questions, translate, or draft text with open-weight models that run on your own hardware. Choose how much the model thinks before it answers, and add images if the model can read them.",
-        image: { src: "/maguna/chat.webp", width: 2240, height: 1260 },
+        image: { src: "/maguna/chat.webp", width: 2560, height: 1440 },
         alt: "A question about winter care for four plants, and the reply appearing as a table with light and water for each plant.",
         video: "/maguna/chat.mp4",
         art: {
@@ -445,7 +445,7 @@ export const PRODUCTS: readonly Product[] = [
         label: "Code",
         heading: "Let it work on your code, step by step",
         body: "Attach the folders of a project and describe a change. File tools stay inside those folders, and every edit and command waits for your approval. Approved commands run with your user permissions.",
-        image: { src: "/maguna/code.webp", width: 2240, height: 1260 },
+        image: { src: "/maguna/code.webp", width: 2560, height: 1440 },
         alt: "Maguna reads a file in a small project, shows the proposed edit before and after, and waits for Approve or Reject.",
         video: "/maguna/code.mp4",
         art: {
@@ -458,7 +458,7 @@ export const PRODUCTS: readonly Product[] = [
         label: "Images",
         heading: "Create images from a description",
         body: "Describe a picture, choose its format, and generate it on your device. Earlier images stay in the history next to it.",
-        image: { src: "/maguna/images.webp", width: 2240, height: 1260 },
+        image: { src: "/maguna/images.webp", width: 2560, height: 1440 },
         alt: "A generated picture of a sunlit plant shop with ferns and olive trees, next to a history of earlier images.",
         art: {
           src: "/maguna/art/images.webp",
@@ -470,7 +470,7 @@ export const PRODUCTS: readonly Product[] = [
         label: "Speech",
         heading: "Turn text into speech, and speech into text",
         body: "Generate speech in ten languages, with preset voices or a voice from a short reference clip. Transcribe recordings in 14 languages, with automatic language detection.",
-        image: { src: "/maguna/speech.webp", width: 2240, height: 1260 },
+        image: { src: "/maguna/speech.webp", width: 2560, height: 1440 },
         alt: "The Speech page with a French sentence ready to generate, and finished recordings in English and German below it.",
         art: {
           src: "/maguna/art/speech.webp",
@@ -482,8 +482,8 @@ export const PRODUCTS: readonly Product[] = [
         label: "Models",
         heading: "Find a model that fits your device",
         body: "Maguna checks your graphics card and memory, then marks the models that fit and the ones it recommends. Download them from Hugging Face, or import your own .gguf files.",
-        image: { src: "/maguna/models.webp", width: 2240, height: 1260 },
-        alt: "The model library with download buttons, model sizes and licenses, and labels for models that fit in video memory or are recommended.",
+        image: { src: "/maguna/models.webp", width: 2560, height: 1440 },
+        alt: "The Models page with the detected graphics card and memory, the local engines, and models marked as fitting in video memory or recommended.",
         art: {
           src: "/maguna/art/models.webp",
           credit: "François Diday, Rosenlaui, 1841",
