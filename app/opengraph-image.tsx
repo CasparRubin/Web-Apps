@@ -18,8 +18,8 @@ export default function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#fafafa",
-        color: "#171717",
+        backgroundColor: "#0a0a0a",
+        color: "#fafafa",
         padding: "72px 84px",
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
         borderTop: "10px solid #dc2626",
@@ -72,11 +72,11 @@ export default function OpenGraphImage() {
             alignItems: "center",
             gap: "10px",
             fontSize: "20px",
-            color: "#525252",
-            border: "1px solid #e5e5e5",
+            color: "#a1a1a1",
+            border: "1px solid #262626",
             borderRadius: "999px",
             padding: "8px 20px",
-            backgroundColor: "#ffffff",
+            backgroundColor: "#171717",
           }}
         >
           <div
@@ -112,7 +112,7 @@ export default function OpenGraphImage() {
         <div
           style={{
             fontSize: "26px",
-            color: "#525252",
+            color: "#a1a1a1",
             lineHeight: 1.4,
           }}
         >
@@ -125,10 +125,10 @@ export default function OpenGraphImage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          borderTop: "1px solid #e5e5e5",
+          borderTop: "1px solid #262626",
           paddingTop: "24px",
           fontSize: "20px",
-          color: "#525252",
+          color: "#a1a1a1",
         }}
       >
         <span>{COMPANY.valuesTagline}</span>
