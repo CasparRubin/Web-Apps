@@ -1,5 +1,6 @@
 import { ArrowRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { GitHubIcon } from "@/components/brand/helvety-mark";
@@ -19,6 +20,8 @@ import {
 } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/seo";
 
+import helvetyHoodie from "./helvety-hoodie.jpg";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description: `${COMPANY.name} builds free, open-source desktop apps, browser tools, and extensions in ${COMPANY.country}.`,
@@ -35,45 +38,55 @@ const FACTS = [
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-16 px-4 py-12 sm:space-y-20 sm:px-6 sm:py-20">
-      <header className="max-w-3xl space-y-6">
-        <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-          About
-        </p>
-        <h1 className="text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-          Software that stays out of your way.
-        </h1>
-        <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">
-          {COMPANY.name} is a software company based in {COMPANY.country}. We
-          build desktop apps, browser tools, and extensions for Microsoft 365
-          and everyday work. All of them are free and open source.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Button
-            size="lg"
-            className="px-4"
-            nativeButton={false}
-            render={<Link href="/solutions" />}
-          >
-            See our Solutions
-            <ArrowRight className="size-4" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="px-4"
-            nativeButton={false}
-            render={
-              <a
-                href={GITHUB_ORG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-          >
-            <GitHubIcon className="size-4" />
-            Source on GitHub
-          </Button>
+      <header className="grid items-center gap-10 md:grid-cols-[1fr_minmax(0,26rem)] lg:gap-16">
+        <div className="max-w-3xl space-y-6">
+          <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
+            About
+          </p>
+          <h1 className="text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+            Software that stays out of your way.
+          </h1>
+          <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">
+            {COMPANY.name} is a software company based in {COMPANY.country}. We
+            build desktop apps, browser tools, and extensions for Microsoft 365
+            and everyday work. All of them are free and open source.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              className="px-4"
+              nativeButton={false}
+              render={<Link href="/solutions" />}
+            >
+              See our Solutions
+              <ArrowRight className="size-4" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="px-4"
+              nativeButton={false}
+              render={
+                <a
+                  href={GITHUB_ORG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+            >
+              <GitHubIcon className="size-4" />
+              Source on GitHub
+            </Button>
+          </div>
         </div>
+        <Image
+          src={helvetyHoodie}
+          alt="Over-the-shoulder view of a person at a desk, wearing a light hoodie with the Helvety wordmark across the back"
+          sizes="(min-width: 464px) 416px, 100vw"
+          placeholder="blur"
+          loading="eager"
+          className="border-border h-auto w-full max-w-104 rounded-xl border shadow-xl"
+        />
       </header>
 
       <section aria-labelledby="values-heading" className="space-y-6">
