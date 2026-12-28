@@ -25,6 +25,7 @@
     "format:check": "prettier --check .",
     "sync:pdf-worker": "node scripts/sync-pdf-worker.mjs",
     "generate:sw": "node scripts/generate-service-worker.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "ci:check": "bun run format:check && bun run lint && bun run type-check && bun run test"
   },
   "dependencies": {

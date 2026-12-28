@@ -28,6 +28,12 @@ bun run ci:check
 bun run build
 ```
 
+## After a Deployment
+
+```bash
+bun run indexnow # tells Bing and other IndexNow search engines which pages changed
+```
+
 ## Links
 
 - Website: [helvety.com](https://helvety.com)
