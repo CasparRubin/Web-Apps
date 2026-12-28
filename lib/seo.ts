@@ -186,9 +186,7 @@ export function buildProductCatalogJsonLd(
 
 export function buildProductJsonLd(product: Product): Record<string, unknown> {
   const productUrl = `${SITE_URL}/solutions/${product.slug}`;
-  const actionUrl = product.primaryAction.external
-    ? product.primaryAction.href
-    : `${SITE_URL}${product.primaryAction.href}`;
+  const actionUrl = new URL(product.primaryAction.href, SITE_URL).href;
 
   return {
     "@context": "https://schema.org",

@@ -1,25 +1,35 @@
 import { NextResponse } from "next/server";
 
-const PACKAGE_URLS: Record<string, string> = {
-  "spo-explorer":
-    "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/releases/latest/download/helvety-spo-explorer.sppkg",
-};
+import { latestReleaseUrl, resolveLatestDownload } from "@/lib/latest-release";
+
+const PACKAGES = new Map([
+  [
+    "spo-explorer",
+    {
+      githubUrl:
+        "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
+      file: "helvety-spo-explorer-{version}.sppkg",
+    },
+  ],
+]);
 
 /**
- * Compatibility redirect for public package download links.
+ * Sends the visitor to the package in the newest GitHub release, whose file
+ * name contains the version. Falls back to the release page.
  */
 export async function GET(
   _request: Request,
   context: { params: Promise<{ packageId: string }> }
 ) {
   const { packageId } = await context.params;
-  const target = PACKAGE_URLS[packageId];
+  const source = PACKAGES.get(packageId);
 
-  if (!target) {
+  if (!source) {
     return NextResponse.json({ error: "Package not found" }, { status: 404 });
   }
 
-  return NextResponse.redirect(target, {
+  const url = await resolveLatestDownload(source, source);
+  return NextResponse.redirect(url ?? latestReleaseUrl(source), {
     headers: { "Cache-Control": "no-store, max-age=0" },
   });
 }

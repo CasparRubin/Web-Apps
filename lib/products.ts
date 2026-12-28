@@ -804,7 +804,7 @@ export const PRODUCTS: readonly Product[] = [
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Download .sppkg",
-      href: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer/releases/latest/download/helvety-spo-explorer.sppkg",
+      href: "/solutions/api/packages/spo-explorer/download",
       external: true,
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
@@ -845,7 +845,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Download the .sppkg package",
         description:
-          "Click Download .sppkg on this page to download the latest helvety-spo-explorer.sppkg release.",
+          "Click Download .sppkg on this page to download the latest helvety-spo-explorer package.",
       },
       {
         title: "Open your tenant App Catalog",
@@ -855,7 +855,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         title: "Upload and deploy",
         description:
-          "Upload helvety-spo-explorer.sppkg to Apps for SharePoint, deploy it, and enable it tenant-wide for all sites.",
+          "Upload the .sppkg file to Apps for SharePoint, deploy it, and enable it tenant-wide for all sites.",
       },
       {
         title: "Allow propagation",
