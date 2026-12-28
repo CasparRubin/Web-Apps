@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -52,6 +54,10 @@ function Button({
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      // Base UI gives everything that is not a <button> the button role. Here
+      // that is always a link, and screen readers and AI agents need to know.
+      // Needs "use client": an undefined prop is lost on the way from the server.
+      {...(props.nativeButton === false ? { role: undefined } : {})}
       {...props}
     />
   );
