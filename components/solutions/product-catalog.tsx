@@ -31,7 +31,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
     <div className="space-y-8">
       {/* Category filter pills */}
       <div
-        role="tablist"
+        role="group"
         aria-label="Filter products by category"
         className="flex flex-wrap items-center gap-2"
       >
@@ -46,8 +46,7 @@ export function ProductCatalog({ products }: { products: readonly Product[] }) {
             <button
               key={cat.value}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setSelectedCategory(cat.value)}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors",

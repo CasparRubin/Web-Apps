@@ -10,7 +10,6 @@ import {
   LockOpen,
   Sliders,
   Star,
-  Type,
 } from "lucide-react";
 import * as React from "react";
 
@@ -90,14 +89,13 @@ function PowerPlatformShowcase() {
           </span>
         </div>
         <div
-          role="tablist"
+          role="group"
           aria-label="Power Platform tab"
           className="bg-background border-border flex rounded-md border p-0.5 text-[11px]"
         >
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === "automate"}
+            aria-pressed={tab === "automate"}
             onClick={() => setTab("automate")}
             className={cn(
               "rounded px-2 py-0.5 font-medium transition-colors",
@@ -110,8 +108,7 @@ function PowerPlatformShowcase() {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={tab === "apps"}
+            aria-pressed={tab === "apps"}
             onClick={() => setTab("apps")}
             className={cn(
               "rounded px-2 py-0.5 font-medium transition-colors",

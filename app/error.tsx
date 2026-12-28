@@ -5,10 +5,10 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({
-  reset,
+  retry,
 }: {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: unknown;
+  retry: () => void;
 }) {
   return (
     <div className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
@@ -21,7 +21,7 @@ export default function ErrorPage({
       <p className="text-muted-foreground text-sm">
         An unexpected error occurred while rendering this page.
       </p>
-      <Button onClick={reset} variant="outline" className="mt-2">
+      <Button onClick={retry} variant="outline" className="mt-2">
         <RotateCcw className="size-4" />
         Try again
       </Button>
