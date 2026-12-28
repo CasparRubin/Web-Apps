@@ -1,5 +1,7 @@
 import type * as React from "react";
 
+import { formatPageDate } from "@/lib/page-dates";
+
 export function LegalPageShell({ children }: { children: React.ReactNode }) {
   return (
     <article className="mx-auto w-full max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16">
@@ -14,13 +16,15 @@ export function LegalHeader({
   subtitle,
 }: {
   title: string;
+  /** YYYY-MM-DD */
   lastReviewed: string;
   subtitle?: React.ReactNode;
 }) {
   return (
     <header className="border-border space-y-2 border-b pb-6">
       <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-        Legal · Last reviewed {lastReviewed}
+        Legal · Last reviewed{" "}
+        <time dateTime={lastReviewed}>{formatPageDate(lastReviewed)}</time>
       </p>
       <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
         {title}

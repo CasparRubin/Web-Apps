@@ -14,6 +14,7 @@ import {
   POWER_PLATFORM_CONFIGURATOR,
   SERVICE_AREA,
 } from "@/lib/config";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -27,7 +28,7 @@ export default function ImpressumPage() {
     <LegalPageShell>
       <LegalHeader
         title="Impressum"
-        lastReviewed="December 24, 2026"
+        lastReviewed={PAGE_UPDATED.impressum}
         subtitle="Impressum gemäss Art. 3 Abs. 1 lit. s UWG / Legal Notice pursuant to the Swiss Unfair Competition Act"
       />
 

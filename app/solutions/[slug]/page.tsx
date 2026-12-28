@@ -43,17 +43,10 @@ export async function generateMetadata({
     };
   }
   return buildPageMetadata({
-    title: product.name,
+    title: product.seoTitle,
     description: product.shortDescription,
     path: `/solutions/${product.slug}`,
-    ...(product.shareImage
-      ? {
-          shareImage: {
-            path: product.shareImage.src,
-            alt: product.shareImage.alt,
-          },
-        }
-      : {}),
+    shareImage: product.shareImage,
   });
 }
 
@@ -197,9 +190,9 @@ export default async function ProductDetailPage({
               </span>
             </div>
 
-            <div className="border-border bg-border grid gap-px overflow-hidden rounded-xl border sm:grid-cols-2">
+            <ul className="border-border bg-border grid gap-px overflow-hidden rounded-xl border sm:grid-cols-2">
               {product.features.map((feature, index) => (
-                <div
+                <li
                   key={feature}
                   className="bg-card hover:bg-muted/30 flex items-start gap-3.5 p-4 transition-colors sm:p-5"
                 >
@@ -209,12 +202,12 @@ export default async function ProductDetailPage({
                   <span className="text-foreground text-sm leading-relaxed">
                     {feature}
                   </span>
-                </div>
+                </li>
               ))}
               {product.features.length % 2 === 1 && (
-                <div className="bg-card hidden sm:block" aria-hidden="true" />
+                <li className="bg-card hidden sm:block" aria-hidden="true" />
               )}
-            </div>
+            </ul>
           </section>
 
           {/* Narrative Sections */}
@@ -259,7 +252,9 @@ export default async function ProductDetailPage({
             product.installationSteps.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Installation</CardTitle>
+                  <CardTitle className="text-base">
+                    <h2>Installation</h2>
+                  </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <ol className="space-y-4">
@@ -286,7 +281,9 @@ export default async function ProductDetailPage({
           {product.requirements && product.requirements.length > 0 && (
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Requirements</CardTitle>
+                <CardTitle className="text-base">
+                  <h2>Requirements</h2>
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="text-muted-foreground list-disc space-y-1.5 pl-4 text-sm">
@@ -300,7 +297,9 @@ export default async function ProductDetailPage({
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Designed for</CardTitle>
+              <CardTitle className="text-base">
+                <h2>Designed for</h2>
+              </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
               {product.targetAudience.map((audience) => (

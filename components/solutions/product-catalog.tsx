@@ -146,6 +146,7 @@ function ProductSection({
             render={<Link href={href} />}
           >
             Details
+            <span className="sr-only"> of {product.name}</span>
           </Button>
           <Button
             size="icon"

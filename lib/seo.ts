@@ -18,6 +18,7 @@ const SHARE_IMAGE = {
   height: 630,
   alt: `${COMPANY.shortName} - ${COMPANY.description}`,
 };
+const BROWSER_REQUIREMENTS = "Requires JavaScript and a modern web browser.";
 const AGPL_LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 
 export interface PageMetadataOptions {
@@ -27,7 +28,7 @@ export interface PageMetadataOptions {
   /** Web app manifest, for pages that install as their own app. */
   manifest?: string;
   /** Site path of a 1200 x 630 image that replaces the default share image. */
-  shareImage?: { path: string; alt: string };
+  shareImage?: { src: string; alt: string };
 }
 
 /**
@@ -45,7 +46,7 @@ export function buildPageMetadata({
   const image = shareImage
     ? {
         ...SHARE_IMAGE,
-        url: `${SITE_URL}${shareImage.path}`,
+        url: `${SITE_URL}${shareImage.src}`,
         alt: shareImage.alt,
       }
     : SHARE_IMAGE;
@@ -106,12 +107,19 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
         name: COMPANY.name,
+        legalName: COMPANY.name,
         alternateName: COMPANY.shortName,
         url: SITE_URL,
         logo: `${SITE_URL}/helvety_identifier.png`,
         email: CONTACT_EMAIL,
         description: COMPANY.description,
         duns: COMPANY.duns,
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "UID",
+          name: "Swiss Business Identification Number (UID)",
+          value: COMPANY.uid,
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Basel",
@@ -149,7 +157,7 @@ export function buildProductCatalogJsonLd(
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/solutions#webpage`,
         url: `${SITE_URL}/solutions`,
-        name: `Solutions | ${COMPANY.shortName}`,
+        name: "Solutions",
         description: `Open-source desktop apps, browser tools, and extensions by ${COMPANY.name}. ${COMPANY.closingLine}`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: {
@@ -187,18 +195,22 @@ export function buildProductCatalogJsonLd(
 export function buildProductJsonLd(product: Product): Record<string, unknown> {
   const productUrl = `${SITE_URL}/solutions/${product.slug}`;
   const actionUrl = new URL(product.primaryAction.href, SITE_URL).href;
+  const isWebApp = product.category === "web-app";
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "@id": `${productUrl}#software`,
+        "@type": isWebApp ? "WebApplication" : "SoftwareApplication",
+        // The tool page describes the same app, so both use one ID.
+        "@id": isWebApp ? `${actionUrl}#webapp` : `${productUrl}#software`,
         name: product.name,
         description: product.shortDescription,
-        url: productUrl,
+        url: isWebApp ? actionUrl : productUrl,
+        mainEntityOfPage: productUrl,
         applicationCategory: getSchemaApplicationCategory(product.category),
-        operatingSystem: product.platforms.join(", "),
+        operatingSystem: isWebApp ? "Any" : product.platforms.join(", "),
+        ...(isWebApp ? { browserRequirements: BROWSER_REQUIREMENTS } : {}),
         datePublished: product.releaseDate,
         license: AGPL_LICENSE_URL,
         isAccessibleForFree: true,
@@ -274,7 +286,7 @@ export function buildWebToolJsonLd({
     description,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
-    browserRequirements: "Requires JavaScript and a modern web browser.",
+    browserRequirements: BROWSER_REQUIREMENTS,
     license: AGPL_LICENSE_URL,
     isAccessibleForFree: true,
     offers: {

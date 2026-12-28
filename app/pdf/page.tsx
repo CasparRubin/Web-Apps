@@ -11,15 +11,17 @@ import {
 
 const PDF_DESCRIPTION = `Reorder, merge, rotate, extract, or add images to a PDF directly in your browser (${PDF_WORKSPACE_LIMITS_COPY}). Files stay on your device.`;
 
+const product = getProductBySlug("helvety-pdf");
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "PDF Tools",
+  title: "PDF Tools: Merge, Reorder & Rotate PDFs",
   description: PDF_DESCRIPTION,
   path: "/pdf",
   manifest: "/pdf.webmanifest",
+  shareImage: product?.shareImage,
 });
 
 export default function PdfPage() {
-  const product = getProductBySlug("helvety-pdf");
   const jsonLd = serializeJsonLd(
     buildWebToolJsonLd({
       name: "PDF Tools",

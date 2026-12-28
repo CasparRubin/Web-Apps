@@ -87,7 +87,9 @@ export default function AboutPage() {
           {COMPANY_VALUES.map((value) => (
             <Card key={value.label}>
               <CardHeader>
-                <CardTitle>{value.label}</CardTitle>
+                <CardTitle>
+                  <h3>{value.label}</h3>
+                </CardTitle>
                 <CardDescription className="leading-relaxed">
                   {value.detail}
                 </CardDescription>

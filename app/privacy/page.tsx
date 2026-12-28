@@ -20,6 +20,7 @@ import {
   POWER_PLATFORM_CONFIGURATOR,
   SERVICE_AREA,
 } from "@/lib/config";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -33,7 +34,7 @@ export default function PrivacyPage() {
     <LegalPageShell>
       <LegalHeader
         title="Privacy Policy"
-        lastReviewed="December 24, 2026"
+        lastReviewed={PAGE_UPDATED.privacy}
         subtitle="Based on the Swiss Federal Act on Data Protection (nDSG / FADP)"
       />
 

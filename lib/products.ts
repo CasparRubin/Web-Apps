@@ -63,6 +63,8 @@ export interface Product {
   id: ProductId;
   slug: ProductId;
   name: string;
+  /** Page title for search results; starts with the product name. */
+  seoTitle: string;
   tagline: string;
   shortDescription: string;
   category: ProductCategory;
@@ -71,6 +73,8 @@ export interface Product {
   platforms: string[];
   platformTargets: readonly ProductPlatform[];
   releaseDate: string;
+  /** Day of the last significant change to the product page, for the sitemap. */
+  updated: string;
   license: string;
   primaryAction: {
     label: string;
@@ -112,6 +116,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-screen-tools",
     slug: "helvety-screen-tools",
     name: "Screen Tools",
+    seoTitle: "Screen Tools: Screenshot App with Editor & Live Draw",
     tagline: "Screenshots, screen videos, Live Draw, Live Cursor & PNG editor",
     shortDescription:
       "Cross-platform desktop app for screenshots, a transparent Live Draw layer on your desktop, and a gallery with a built-in PNG editor. On Windows, it also records screen videos and has an easy-to-follow Live Cursor.",
@@ -125,6 +130,7 @@ export const PRODUCTS: readonly Product[] = [
       { id: "linux", label: "Linux (X11)" },
     ],
     releaseDate: "2026-04-21",
+    updated: "2026-12-28",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Download on GitHub",
@@ -307,6 +313,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "maguna",
     slug: "maguna",
     name: "Maguna",
+    seoTitle: "Maguna: Run Open-Weight AI Models Locally",
     tagline:
       "Local desktop harness for open-weight chat, code, image & speech models",
     shortDescription:
@@ -321,6 +328,7 @@ export const PRODUCTS: readonly Product[] = [
       { id: "linux", label: "Linux" },
     ],
     releaseDate: "2026-12-08",
+    updated: "2026-12-28",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Download on GitHub",
@@ -487,6 +495,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-image-editor",
     slug: "helvety-image-editor",
     name: "Image Editor",
+    seoTitle: "Image Editor: Features & Privacy",
     tagline: "Local-only browser image annotation & resize",
     shortDescription: `Annotate PNG, JPEG, and WebP in the browser with text, arrows, borders, highlights, blur, crop, and resize. Edits stay on your device (${IMAGE_FILE_SIZE_LIMIT_COPY}).`,
     category: "web-app",
@@ -495,6 +504,7 @@ export const PRODUCTS: readonly Product[] = [
     platforms: ["Modern Web Browsers"],
     platformTargets: [{ id: "browser", label: "Modern Web Browsers" }],
     releaseDate: "2026-07-04",
+    updated: "2026-12-28",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Open Image Editor",
@@ -609,6 +619,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-pdf",
     slug: "helvety-pdf",
     name: "PDF Tools",
+    seoTitle: "PDF Tools: Features & Privacy",
     tagline: "Local-only browser PDF merge, reorder, rotate & extract",
     shortDescription: `Reorder, merge, rotate, extract, or add images to a PDF. Files stay in your browser (${PDF_WORKSPACE_LIMITS_COPY}).`,
     category: "web-app",
@@ -617,6 +628,7 @@ export const PRODUCTS: readonly Product[] = [
     platforms: ["Modern Web Browsers"],
     platformTargets: [{ id: "browser", label: "Modern Web Browsers" }],
     releaseDate: "2025-09-14",
+    updated: "2026-12-28",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Open PDF Tools",
@@ -712,6 +724,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-power-platform-configurator",
     slug: "helvety-power-platform-configurator",
     name: "Power Platform Configurator",
+    seoTitle: "Power Platform Configurator for Chrome & Edge",
     tagline: "Chrome & Edge extension for Power Automate and Power Apps",
     shortDescription: `${POWER_PLATFORM_CONFIGURATOR.publicSummary} Install from the Chrome Web Store.`,
     category: "extension",
@@ -723,6 +736,7 @@ export const PRODUCTS: readonly Product[] = [
       { id: "edge", label: "Microsoft Edge" },
     ],
     releaseDate: "2026-04-03",
+    updated: "2026-12-28",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Add to Chrome",
@@ -862,6 +876,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "helvety-spo-explorer",
     slug: "helvety-spo-explorer",
     name: "SPO Explorer",
+    seoTitle: "SPO Explorer: SharePoint Online Site Switcher",
     tagline: "SharePoint Online site switcher for Microsoft 365",
     shortDescription:
       "Jump between SharePoint sites from the header. Favorites and settings stay on your device.",
@@ -873,6 +888,7 @@ export const PRODUCTS: readonly Product[] = [
       { id: "sharepoint", label: "SharePoint Online (Microsoft 365)" },
     ],
     releaseDate: "2025-10-05",
+    updated: "2026-12-28",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Download .sppkg",

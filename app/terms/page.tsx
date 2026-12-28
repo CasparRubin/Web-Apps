@@ -12,6 +12,7 @@ import {
   POWER_PLATFORM_CONFIGURATOR,
   SERVICE_AREA,
 } from "@/lib/config";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -23,7 +24,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <LegalPageShell>
-      <LegalHeader title="Terms of Service" lastReviewed="December 24, 2026" />
+      <LegalHeader title="Terms of Service" lastReviewed={PAGE_UPDATED.terms} />
 
       <LegalSection id="acceptance" title="1. Acceptance">
         <p className="text-muted-foreground text-sm leading-relaxed">

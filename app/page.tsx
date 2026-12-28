@@ -160,6 +160,7 @@ export default function HomePage() {
                   render={<Link href={`/solutions/${product.slug}`} />}
                 >
                   Details
+                  <span className="sr-only"> {product.name}</span>
                 </Button>
                 <Button
                   size="sm"
@@ -179,6 +180,7 @@ export default function HomePage() {
                   }
                 >
                   {product.primaryAction.external ? "Get" : "Open"}
+                  <span className="sr-only"> {product.name}</span>
                   {product.primaryAction.external ? (
                     <ArrowUpRight className="size-3.5" />
                   ) : (

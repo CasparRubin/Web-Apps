@@ -45,7 +45,11 @@ describe("SEO metadata and JSON-LD builders", () => {
 
     for (const product of products) {
       const serialized = serializeJsonLd(buildProductJsonLd(product));
-      expect(serialized).toContain("SoftwareApplication");
+      expect(serialized).toContain(
+        product.category === "web-app"
+          ? "WebApplication"
+          : "SoftwareApplication"
+      );
       expect(serialized).toContain("BreadcrumbList");
       expect(serialized).toContain(product.name);
       expect(serialized).toContain(product.githubUrl);
