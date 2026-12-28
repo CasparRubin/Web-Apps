@@ -1,4 +1,4 @@
-import { Check, FolderSearch, Globe, Sliders, Star } from "lucide-react";
+import { Check, Sliders } from "lucide-react";
 
 import type { ProductId } from "@/lib/products";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,6 @@ export function ProductPreview({
         {productId === "helvety-power-platform-configurator" && (
           <PowerPlatformSchematic />
         )}
-        {productId === "helvety-spo-explorer" && <SpoExplorerSchematic />}
       </div>
     </div>
   );
@@ -77,55 +76,6 @@ function PowerPlatformSchematic() {
             ?v3=false
           </span>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function SpoExplorerSchematic() {
-  return (
-    <div className="bg-card border-border rounded-lg border p-3 shadow-sm">
-      <div className="bg-muted/50 border-border mb-2 flex items-center gap-1.5 rounded-md border px-2 py-1.5">
-        <FolderSearch className="text-muted-foreground size-3" />
-        <span className="text-foreground text-[10px]">
-          eng
-          <span className="bg-foreground animate-preview-caret ml-0.5 inline-block h-2.5 w-px align-middle" />
-        </span>
-        <span className="text-muted-foreground/70 ml-auto font-mono text-[9px]">
-          3 sites
-        </span>
-      </div>
-      <div className="space-y-1.5">
-        {[
-          { prefix: "Eng", rest: "ineering Hub", starred: true },
-          { prefix: "", rest: "Finance & Legal", starred: true },
-          { prefix: "", rest: "Operations Portal", starred: false },
-        ].map((site) => (
-          <div
-            key={site.prefix + site.rest}
-            className="flex items-center justify-between rounded px-2 py-1 text-[10px]"
-          >
-            <div className="flex items-center gap-1.5">
-              <Globe className="text-muted-foreground size-3" />
-              <span className="text-foreground font-medium">
-                {site.prefix && (
-                  <mark className="bg-swiss-red/15 text-foreground rounded-xs px-0.5">
-                    {site.prefix}
-                  </mark>
-                )}
-                {site.rest}
-              </span>
-            </div>
-            <Star
-              className={cn(
-                "size-3",
-                site.starred
-                  ? "fill-foreground text-foreground"
-                  : "text-muted-foreground/40"
-              )}
-            />
-          </div>
-        ))}
       </div>
     </div>
   );

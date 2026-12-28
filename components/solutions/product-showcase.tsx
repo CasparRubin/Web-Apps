@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Check,
-  Eye,
-  EyeOff,
-  FolderSearch,
-  Globe,
-  Lock,
-  LockOpen,
-  Sliders,
-  Star,
-} from "lucide-react";
+import { Check, Eye, EyeOff, Lock, LockOpen, Sliders } from "lucide-react";
 import * as React from "react";
 
 import type { ProductId } from "@/lib/products";
@@ -49,7 +39,6 @@ export function ProductShowcase({
         {productId === "helvety-power-platform-configurator" && (
           <PowerPlatformShowcase />
         )}
-        {productId === "helvety-spo-explorer" && <SpoExplorerShowcase />}
       </div>
     </div>
   );
@@ -253,154 +242,6 @@ function PowerPlatformShowcase() {
             </div>
           </>
         )}
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* 4. SPO Explorer                                                            */
-/* -------------------------------------------------------------------------- */
-
-const DEMO_SPO_SITES = [
-  {
-    id: "eng",
-    name: "Engineering Hub",
-    url: "/sites/engineering",
-    initialStar: true,
-  },
-  {
-    id: "fin",
-    name: "Finance & Legal",
-    url: "/sites/finance-legal",
-    initialStar: true,
-  },
-  {
-    id: "ops",
-    name: "Operations Portal",
-    url: "/sites/operations",
-    initialStar: false,
-  },
-  {
-    id: "hr",
-    name: "People & Culture",
-    url: "/sites/people",
-    initialStar: false,
-  },
-] as const;
-
-function highlightMatch(text: string, query: string) {
-  if (!query.trim()) return text;
-  const idx = text.toLowerCase().indexOf(query.trim().toLowerCase());
-  if (idx === -1) return text;
-  const before = text.slice(0, idx);
-  const match = text.slice(idx, idx + query.trim().length);
-  const after = text.slice(idx + query.trim().length);
-  return (
-    <>
-      {before}
-      <mark className="bg-swiss-red/15 text-foreground rounded-xs px-0.5">
-        {match}
-      </mark>
-      {after}
-    </>
-  );
-}
-
-function SpoExplorerShowcase() {
-  const [query, setQuery] = React.useState("");
-  const [starred, setStarred] = React.useState<Record<string, boolean>>({
-    eng: true,
-    fin: true,
-    ops: false,
-    hr: false,
-  });
-
-  const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return DEMO_SPO_SITES;
-    return DEMO_SPO_SITES.filter(
-      (s) => s.name.toLowerCase().includes(q) || s.url.toLowerCase().includes(q)
-    );
-  }, [query]);
-
-  const toggleStar = (id: string) =>
-    setStarred((prev) => ({ ...prev, [id]: !prev[id] }));
-
-  return (
-    <div className="bg-card border-border overflow-hidden rounded-xl border shadow-sm">
-      {/* Search header */}
-      <div className="border-border bg-muted/40 flex items-center gap-2 border-b px-3 py-2">
-        <FolderSearch className="text-muted-foreground size-3.5 shrink-0" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter SharePoint sites (try “eng” or “fin”)…"
-          aria-label="Filter demo SharePoint sites"
-          className="text-foreground placeholder:text-muted-foreground w-full bg-transparent text-xs focus:outline-none"
-        />
-        <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
-          {filtered.length}/{DEMO_SPO_SITES.length}
-        </span>
-      </div>
-
-      {/* Site rows */}
-      <div className="divide-border divide-y px-3 py-1">
-        {filtered.length === 0 ? (
-          <div className="text-muted-foreground py-6 text-center text-xs">
-            No matching sites
-          </div>
-        ) : (
-          filtered.map((site) => {
-            const isStarred = Boolean(starred[site.id]);
-            return (
-              <div
-                key={site.id}
-                className="flex items-center justify-between gap-2 py-2"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <Globe className="text-muted-foreground size-3.5 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-foreground truncate text-xs font-medium">
-                      {highlightMatch(site.name, query)}
-                    </p>
-                    <p className="text-muted-foreground truncate font-mono text-[10px]">
-                      {highlightMatch(site.url, query)}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => toggleStar(site.id)}
-                  aria-label={
-                    isStarred
-                      ? `Unpin ${site.name} from favorites`
-                      : `Pin ${site.name} to favorites`
-                  }
-                  aria-pressed={isStarred}
-                  className="hover:bg-muted rounded p-1 transition-colors"
-                >
-                  <Star
-                    className={cn(
-                      "size-3.5 transition-colors",
-                      isStarred
-                        ? "fill-foreground text-foreground"
-                        : "text-muted-foreground/45"
-                    )}
-                  />
-                </button>
-              </div>
-            );
-          })
-        )}
-      </div>
-
-      <div className="border-border bg-muted/25 text-muted-foreground flex items-center justify-between border-t px-3 py-1.5 text-[10px]">
-        <span>Type to filter or click stars to pin favorites</span>
-        <span className="font-mono">
-          {Object.values(starred).filter(Boolean).length} pinned
-        </span>
       </div>
     </div>
   );

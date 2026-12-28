@@ -269,17 +269,6 @@
 }
 
 /* Solutions product preview micro-animations */
-@keyframes preview-caret-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
 @keyframes preview-soft-pulse {
   0%,
   100% {
@@ -290,20 +279,11 @@
   }
 }
 
-.animate-preview-caret {
-  opacity: 0.7;
-}
-
 .animate-preview-pulse {
   opacity: 1;
 }
 
 /* Catalog previews stay calm at rest and animate only on hover */
-.group:hover .preview-hover-scope .animate-preview-caret,
-.preview-hover-scope:hover .animate-preview-caret {
-  animation: preview-caret-blink 1s steps(2, start) infinite;
-}
-
 .group:hover .preview-hover-scope .animate-preview-pulse,
 .preview-hover-scope:hover .animate-preview-pulse {
   animation: preview-soft-pulse 2.2s ease-in-out infinite;
@@ -317,10 +297,7 @@
     opacity: 0;
   }
 
-  .animate-preview-caret,
   .animate-preview-pulse,
-  .group:hover .preview-hover-scope .animate-preview-caret,
-  .preview-hover-scope:hover .animate-preview-caret,
   .group:hover .preview-hover-scope .animate-preview-pulse,
   .preview-hover-scope:hover .animate-preview-pulse {
     animation: none;

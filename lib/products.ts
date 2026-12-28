@@ -868,6 +868,81 @@ export const PRODUCTS: readonly Product[] = [
       "IT departments",
       "Microsoft 365 end users",
     ],
+    shareImage: {
+      src: "/spo-explorer/share.png",
+      alt: "SPO Explorer on a SharePoint site, with the favorites menu open.",
+    },
+    tour: [
+      {
+        id: "sites",
+        label: "Sites",
+        heading: "Switch sites from any page",
+        body: "Open the panel from the header, type a few letters and go to the site. Star the ones you use often, and they wait for you in the menu.",
+        image: { src: "/spo-explorer/sites.webp", width: 2240, height: 1260 },
+        alt: "Searching for Style Studio in the SPO Explorer panel, adding it to the favorites, opening the site, and finding it in the favorites menu.",
+        video: "/spo-explorer/sites.mp4",
+        art: {
+          src: "/spo-explorer/art/sites.webp",
+          credit: "Ferdinand Hodler, Lake Brienz from Breitlauenen, 1906",
+        },
+      },
+      {
+        id: "search",
+        label: "Search",
+        heading: "Find a site as you type",
+        body: "The list gets shorter with every letter, and matches are highlighted. Search looks at the title, the description and the address of each site.",
+        image: { src: "/spo-explorer/search.webp", width: 2240, height: 1260 },
+        alt: "The word plan in the search field, highlighted in two results: Project Neon, found by its description, and Merchandise Planning.",
+        art: {
+          src: "/spo-explorer/art/search.webp",
+          credit: "Ferdinand Hodler, Mountain Peak in the Morning, c. 1915",
+        },
+      },
+      {
+        id: "favorites",
+        label: "Favorites",
+        heading: "Keep your sites in one menu",
+        body: "Click the arrow next to the button to see your favorites, without opening the panel. They are saved in your browser, not on a Helvety server.",
+        image: {
+          src: "/spo-explorer/favorites.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "The favorites menu on a SharePoint site, with Engineering, Intranet, People & Culture, Project Neon, and UX & Design.",
+        art: {
+          src: "/spo-explorer/art/favorites.webp",
+          credit: "Ferdinand Hodler, Les Dents Blanches, 1916",
+        },
+      },
+      {
+        id: "settings",
+        label: "Settings",
+        heading: "Show what helps you",
+        body: "Add the address or the description to each site in the list, and choose if sites open in a new tab.",
+        image: {
+          src: "/spo-explorer/settings.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "The Settings tab with switches for the full URL, the partial URL, the description, and opening sites in a new tab.",
+        art: {
+          src: "/spo-explorer/art/settings.webp",
+          credit: "Ferdinand Hodler, Dents du Midi from Champéry",
+        },
+      },
+      {
+        id: "dark",
+        label: "Dark theme",
+        heading: "Matches the site you are on",
+        body: "SPO Explorer takes its colors from the SharePoint theme of each site, light or dark.",
+        image: { src: "/spo-explorer/dark.webp", width: 2240, height: 1260 },
+        alt: "The SPO Explorer panel in dark colors on the Engineering site, which uses a dark SharePoint theme.",
+        art: {
+          src: "/spo-explorer/art/dark.webp",
+          credit: "Ferdinand Hodler, Landscape in the Swiss Alps",
+        },
+      },
+    ],
   },
 ];
 
