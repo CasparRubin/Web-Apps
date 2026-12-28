@@ -1,0 +1,2 @@
+# Copied byte for byte from pdfjs-dist by scripts/sync-pdf-worker.mjs
+public/pdfjs/** -text
