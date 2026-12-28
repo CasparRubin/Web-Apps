@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
-import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { COMPANY, SITE_URL } from "@/lib/config";
@@ -64,23 +63,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground flex min-h-svh flex-col font-sans antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <TooltipProvider>
-            <SiteNavbar />
-            <main className="flex flex-1 flex-col">{children}</main>
-            <SiteFooter />
-            <Toaster position="bottom-right" />
-          </TooltipProvider>
-        </ThemeProvider>
+        <TooltipProvider>
+          <SiteNavbar />
+          <main className="flex flex-1 flex-col">{children}</main>
+          <SiteFooter />
+          <Toaster position="bottom-right" />
+        </TooltipProvider>
       </body>
     </html>
   );

@@ -540,7 +540,6 @@ export const PRODUCTS: readonly Product[] = [
       "PNG and JPEG export",
       "Up to 25 MB per image, 100% local processing",
       "No login or account required",
-      "Light & dark mode",
     ],
     targetAudience: [
       "Teams sharing annotated screenshots",

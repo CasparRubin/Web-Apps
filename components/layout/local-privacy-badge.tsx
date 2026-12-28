@@ -66,9 +66,9 @@ export function LocalPrivacyBadge() {
         delay={120}
         closeDelay={180}
         aria-label="100% On-Device — privacy details"
-        className="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-emerald-600/25 bg-emerald-500/10 px-2.5 text-xs font-medium text-emerald-700 transition-colors outline-none hover:border-emerald-600/40 hover:bg-emerald-500/15 focus-visible:ring-3 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300 dark:hover:border-emerald-400/40 dark:hover:bg-emerald-400/15"
+        className="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 text-xs font-medium text-emerald-300 transition-colors outline-none hover:border-emerald-400/40 hover:bg-emerald-400/15 focus-visible:ring-3"
       >
-        <ShieldCheck className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <ShieldCheck className="size-3.5 shrink-0 text-emerald-400" />
         <span className="hidden sm:inline">100% On-Device</span>
         <span className="sm:hidden">On-Device</span>
       </PopoverTrigger>
@@ -81,7 +81,7 @@ export function LocalPrivacyBadge() {
       >
         <PopoverHeader className="gap-1">
           <PopoverTitle className="flex items-center gap-2 text-sm font-semibold">
-            <ShieldCheck className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            <ShieldCheck className="size-4 shrink-0 text-emerald-400" />
             <span>Private, On-Device Processing</span>
           </PopoverTitle>
           <PopoverDescription className="text-xs leading-relaxed">

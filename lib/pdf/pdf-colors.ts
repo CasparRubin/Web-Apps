@@ -1,7 +1,6 @@
 // Color palette for PDF file identification
 // 10 distinct colors covering the full spectrum (36° spacing)
 // First 10 files get unique colors, then the palette cycles
-// Optimized for visibility in both light and dark modes
 const PDF_COLOR_PALETTE = [
   "oklch(0.65 0.22 25)", // 0: Red - close to #ff0000 primary
   "oklch(0.72 0.20 61)", // 1: Orange - 36° from red

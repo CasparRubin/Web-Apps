@@ -8,7 +8,6 @@ import * as React from "react";
 import { GitHubIcon, HelvetyIdentifier } from "@/components/brand/helvety-mark";
 import { InstallAppButton } from "@/components/layout/install-app-button";
 import { LocalPrivacyBadge } from "@/components/layout/local-privacy-badge";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -99,8 +98,6 @@ export function SiteNavbar() {
           >
             <GitHubIcon className="size-4" />
           </Button>
-
-          <ThemeToggle />
 
           <div className="md:hidden">
             <Sheet open={open} onOpenChange={setOpen}>

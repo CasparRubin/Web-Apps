@@ -186,34 +186,10 @@ export default function PrivacyPage() {
 
       <LegalSection id="cookies" title="4. Cookies and Local Storage">
         <p className="text-muted-foreground text-sm leading-relaxed">
-          We do not set advertising or analytics cookies. Only functional
-          browser preferences are saved in <code>localStorage</code> on your
-          device:
+          We do not set any cookies or save any preferences in your browser.
         </p>
-        <div className="border-border overflow-hidden rounded-xl border">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Key</TableHead>
-                <TableHead>Purpose</TableHead>
-                <TableHead>Duration</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell className="font-mono text-xs">theme</TableCell>
-                <TableCell className="text-muted-foreground">
-                  Remember light or dark theme preference
-                </TableCell>
-                <TableCell className="text-muted-foreground">
-                  Until cleared
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </div>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          If you install PDF Tools or Image Editor as an app, your browser also
+          If you install PDF Tools or Image Editor as an app, your browser
           stores the tool&apos;s own program files on your device so it can open
           offline. Files you open in the tools are never stored there.
         </p>
