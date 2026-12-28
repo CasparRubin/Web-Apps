@@ -537,6 +537,73 @@ export const PRODUCTS: readonly Product[] = [
       "Privacy-conscious users",
       "Technical writers & support engineers",
     ],
+    shareImage: {
+      src: "/web-tools/image-share.png",
+      alt: "The Image Editor with an order page: a border and an arrow mark the delivery date, and the customer details are blurred.",
+    },
+    tour: [
+      {
+        id: "annotate",
+        label: "Annotate",
+        heading: "Mark up an image in your browser",
+        body: "Open a screenshot, blur what should stay private, and add borders, arrows, and text. Each annotation is a layer you can move, hide, or undo.",
+        image: {
+          src: "/web-tools/image-annotate.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "Blurring the customer details on an order page, then marking the delivery status with a border, an arrow, and the text Arrives on Friday.",
+        video: "/web-tools/image-annotate.mp4",
+        art: {
+          src: "/web-tools/art/image-annotate.webp",
+          credit: "Robert Zünd, The Harvest, 1860",
+        },
+      },
+      {
+        id: "highlight",
+        label: "Highlight",
+        heading: "Point to what matters",
+        body: "Drag over an area to keep it bright while the rest of the image is dimmed. Adjust how dark the surroundings are and round the corners.",
+        image: {
+          src: "/web-tools/image-highlight.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "An order page dimmed except for the summary with the total.",
+        art: {
+          src: "/web-tools/art/image-highlight.webp",
+          credit: "Robert Zünd, Evening at Lake Lucerne, 1851",
+        },
+      },
+      {
+        id: "crop",
+        label: "Crop",
+        heading: "Keep only the part you need",
+        body: "Drag a frame over the image. The panel shows its exact size in pixels before you apply the crop.",
+        image: { src: "/web-tools/image-crop.webp", width: 2240, height: 1260 },
+        alt: "A crop frame around the delivery status of an order page, with the selection size in the panel.",
+        art: {
+          src: "/web-tools/art/image-crop.webp",
+          credit: "Robert Zünd, Near the Sempach Battle Chapel, 1867",
+        },
+      },
+      {
+        id: "resize",
+        label: "Resize",
+        heading: "Download a smaller file",
+        body: "Choose a maximum file size and see the estimated result and its dimensions. The download is a JPEG.",
+        image: {
+          src: "/web-tools/image-resize.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "The Resize panel with a maximum file size of 187 KB, the current and estimated size, and a download button.",
+        art: {
+          src: "/web-tools/art/image-resize.webp",
+          credit: "Robert Zünd, Oak Forest, 1882",
+        },
+      },
+    ],
   },
   {
     id: "helvety-pdf",
@@ -588,6 +655,57 @@ export const PRODUCTS: readonly Product[] = [
     targetAudience: [
       "Anyone working with PDFs",
       "Privacy-conscious individuals & teams",
+    ],
+    shareImage: {
+      src: "/web-tools/pdf-share.png",
+      alt: "PDF Tools with pages from two PDFs and an image, sorted into one document.",
+    },
+    tour: [
+      {
+        id: "arrange",
+        label: "Arrange",
+        heading: "Put your pages in order",
+        body: "Drag pages to where they belong, turn the ones that lie on their side, and remove what you do not need. Then download the result as one PDF.",
+        image: {
+          src: "/web-tools/pdf-arrange.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "Dragging a poster to second place, turning a sideways price list upright, removing a page, and downloading the PDF.",
+        video: "/web-tools/pdf-arrange.mp4",
+        art: {
+          src: "/web-tools/art/pdf-arrange.webp",
+          credit: "Alexandre Calame, Lake Geneva near Montreux, 1863",
+        },
+      },
+      {
+        id: "combine",
+        label: "Combine",
+        heading: "Combine PDFs and images",
+        body: "Add several PDFs and images at once. Each file has its own color, so you can always see where a page comes from.",
+        image: {
+          src: "/web-tools/pdf-combine.webp",
+          width: 2240,
+          height: 1260,
+        },
+        alt: "Six pages from two PDFs and a PNG image in one grid, with a color for each file.",
+        art: {
+          src: "/web-tools/art/pdf-combine.webp",
+          credit: "Alexandre Calame, Lake Geneva, 1849",
+        },
+      },
+      {
+        id: "pages",
+        label: "Single pages",
+        heading: "Save one page on its own",
+        body: "Each page has its own buttons. Rotate it in quarter turns, or extract it as a separate PDF.",
+        image: { src: "/web-tools/pdf-pages.webp", width: 2240, height: 1260 },
+        alt: "A price list turned by 90 degrees, with the button Extract as single PDF selected.",
+        art: {
+          src: "/web-tools/art/pdf-pages.webp",
+          credit: "Alexandre Calame, Lake Lucerne, 1851",
+        },
+      },
     ],
   },
   {

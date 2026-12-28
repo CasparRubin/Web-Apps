@@ -1,15 +1,4 @@
-import {
-  Check,
-  FileText,
-  FolderSearch,
-  Globe,
-  Highlighter,
-  Layers,
-  RotateCw,
-  Sliders,
-  Star,
-  WandSparkles,
-} from "lucide-react";
+import { Check, FolderSearch, Globe, Sliders, Star } from "lucide-react";
 
 import type { ProductId } from "@/lib/products";
 import { cn } from "@/lib/utils";
@@ -44,122 +33,10 @@ export function ProductPreview({
       />
 
       <div className="relative z-10 w-full max-w-[296px] sm:scale-150">
-        {productId === "helvety-image-editor" && <ImageEditorSchematic />}
-        {productId === "helvety-pdf" && <PdfSchematic />}
         {productId === "helvety-power-platform-configurator" && (
           <PowerPlatformSchematic />
         )}
         {productId === "helvety-spo-explorer" && <SpoExplorerSchematic />}
-      </div>
-    </div>
-  );
-}
-
-function ImageEditorSchematic() {
-  return (
-    <div className="bg-card border-border rounded-lg border p-3 shadow-sm">
-      <div className="border-border mb-2 flex items-center justify-between border-b pb-2">
-        <div className="flex items-center gap-1.5">
-          <span className="bg-primary text-primary-foreground rounded px-1.5 py-0.5 text-[10px] font-medium">
-            Annotate
-          </span>
-          <span className="text-muted-foreground text-[10px]">Crop</span>
-          <span className="text-muted-foreground text-[10px]">Resize</span>
-        </div>
-        <span className="text-muted-foreground font-mono text-[10px]">
-          100%
-        </span>
-      </div>
-      <div className="grid grid-cols-12 gap-2">
-        <div className="bg-muted/50 border-border relative col-span-8 flex h-20 flex-col justify-between overflow-hidden rounded border p-2">
-          {/* Mock screenshot UI with spotlight highlight + blur + animated SVG arrow */}
-          <div className="flex items-center gap-1.5">
-            <span className="bg-foreground/15 h-1.5 w-10 rounded-full" />
-            <span className="bg-foreground/15 h-1.5 w-6 rounded-full blur-[1.5px]" />
-          </div>
-
-          <div className="relative flex items-center justify-between">
-            <div className="flex h-8 w-20 items-center justify-center rounded border-[1.5px] border-[#FF0066]/85 bg-[#FF0066]/8">
-              <span className="text-foreground text-[9px] font-medium">
-                Highlight
-              </span>
-            </div>
-            <svg
-              viewBox="0 0 44 36"
-              className="size-8 shrink-0 overflow-visible"
-              fill="none"
-            >
-              <path
-                d="M 38 6 L 10 24 M 10 24 L 19 24 M 10 24 L 13 15"
-                stroke="#FF0066"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="animate-preview-draw"
-              />
-            </svg>
-          </div>
-        </div>
-        <div className="col-span-4 flex flex-col gap-1">
-          <div className="text-muted-foreground flex items-center gap-1 text-[9px] font-medium">
-            <Layers className="size-2.5" />
-            Layers
-          </div>
-          <div className="bg-muted text-foreground flex items-center justify-between rounded px-1.5 py-1 text-[9px] font-medium">
-            <span>Arrow 1</span>
-            <span className="animate-preview-pulse size-1.5 rounded-full bg-[#FF0066]" />
-          </div>
-          <div className="bg-muted/50 text-muted-foreground flex items-center justify-between rounded px-1.5 py-1 text-[9px]">
-            <span>Highlight</span>
-            <Highlighter className="size-2.5 opacity-60" />
-          </div>
-          <div className="bg-muted/50 text-muted-foreground flex items-center justify-between rounded px-1.5 py-1 text-[9px]">
-            <span>Blur</span>
-            <WandSparkles className="size-2.5 opacity-60" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PdfSchematic() {
-  return (
-    <div className="bg-card border-border rounded-lg border p-3 shadow-sm">
-      <div className="mb-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          <FileText className="text-muted-foreground size-3.5" />
-          <span className="text-foreground text-[11px] font-medium">
-            merged-document.pdf
-          </span>
-        </div>
-        <span className="text-muted-foreground font-mono text-[10px]">
-          3 pages
-        </span>
-      </div>
-      <div className="grid grid-cols-3 gap-2">
-        {[1, 2, 3].map((page) => (
-          <div
-            key={page}
-            className={cn(
-              "bg-muted/40 border-border flex flex-col justify-between rounded border p-2",
-              page === 2 &&
-                "border-foreground/45 bg-muted/75 animate-preview-pdf-rotate"
-            )}
-          >
-            <div className="space-y-1">
-              <div className="bg-foreground/15 h-1.5 w-3/4 rounded-full" />
-              <div className="bg-foreground/10 h-1 w-full rounded-full" />
-              <div className="bg-foreground/10 h-1 w-2/3 rounded-full" />
-            </div>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="text-muted-foreground font-mono text-[9px]">
-                P{page}
-              </span>
-              {page === 2 && <RotateCw className="text-foreground size-2.5" />}
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );
