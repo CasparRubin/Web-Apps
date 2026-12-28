@@ -4,13 +4,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   reactCompiler: true,
-  turbopack: {
-    resolveAlias: {
-      canvas: "./lib/pdf/empty-canvas-stub.mjs",
-    },
-  },
   experimental: {
-    optimizePackageImports: ["lucide-react", "@base-ui/react", "sonner"],
+    optimizePackageImports: ["@base-ui/react", "sonner"],
   },
   async redirects() {
     return [

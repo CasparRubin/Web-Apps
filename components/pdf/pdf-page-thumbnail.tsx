@@ -6,13 +6,13 @@ import { FileTextIcon, AlertCircle } from "lucide-react";
 import dynamic from "next/dynamic";
 import * as React from "react";
 
-import { usePdfRendering } from "@/hooks/pdf/use-pdf-rendering";
 import { usePdfWorker } from "@/hooks/pdf/use-pdf-worker";
 import { useProgressiveQuality } from "@/hooks/pdf/use-progressive-quality";
 import { useScreenSize } from "@/hooks/pdf/use-screen-size";
 import { useThumbnailIntersection } from "@/hooks/pdf/use-thumbnail-intersection";
 import { useThumbnailLayout } from "@/hooks/pdf/use-thumbnail-layout";
 import { PDF_RENDER, ROTATION_ANGLES } from "@/lib/pdf/constants";
+import { canUseWorkerRendering } from "@/lib/pdf/feature-detection";
 import { getImageBitmapCache } from "@/lib/pdf/imagebitmap-cache";
 import {
   buildPdfThumbnailCacheKey,
@@ -32,6 +32,13 @@ const Document = dynamic(
 const Page = dynamic(() => import("react-pdf").then((mod) => mod.Page), {
   ssr: false,
 });
+
+/** Synced to public/ by scripts/sync-pdf-worker.mjs; must keep a stable identity. */
+const PDF_DOCUMENT_OPTIONS = {
+  cMapUrl: "/pdfjs/cmaps/",
+  standardFontDataUrl: "/pdfjs/standard_fonts/",
+  wasmUrl: "/pdfjs/wasm/",
+};
 
 /** Props for a single page thumbnail (PDF or image) in the grid. */
 interface PdfPageThumbnailProps {
@@ -84,14 +91,17 @@ function PdfPageThumbnailComponent({
   const pageCanvasElementRef = React.useRef<HTMLCanvasElement | null>(null);
   const { screenSize } = useScreenSize();
 
-  // PDF rendering hook for ImageBitmap rendering
-  const { isWorkerRenderingAvailable } = usePdfRendering();
-
   // PDF worker initialization
   const { workerReady, error: workerError } = usePdfWorker(fileType);
 
   // Intersection observer for visibility management
-  const { isVisible, shouldUnmount, thumbnailRef } = useThumbnailIntersection();
+  const {
+    isVisible,
+    shouldUnmount,
+    reservedHeight,
+    releaseHeight,
+    thumbnailRef,
+  } = useThumbnailIntersection();
 
   // Progressive quality management
   const { isHighQuality, setIsHighQuality } = useProgressiveQuality({
@@ -165,13 +175,21 @@ function PdfPageThumbnailComponent({
     rotation,
   ]);
 
+  // The cache may close the bitmap while the thumbnail is off-screen.
+  React.useEffect(() => {
+    if (shouldUnmount) {
+      setImageBitmap(null);
+      setUseImageBitmap(false);
+    }
+  }, [shouldUnmount]);
+
   // Reuse cached ImageBitmap when available; otherwise fall back to react-pdf canvas.
   React.useEffect(() => {
     if (
       fileType !== "pdf" ||
       !isVisible ||
       shouldUnmount ||
-      !isWorkerRenderingAvailable ||
+      !canUseWorkerRendering() ||
       !fileUrl ||
       pageWidth === 0
     ) {
@@ -200,7 +218,6 @@ function PdfPageThumbnailComponent({
     shouldUnmount,
     isHighQuality,
     fileType,
-    isWorkerRenderingAvailable,
     getThumbnailCacheKey,
   ]);
 
@@ -351,6 +368,7 @@ function PdfPageThumbnailComponent({
     <div className={cn("relative flex flex-col items-center gap-2", className)}>
       <div
         ref={thumbnailRef}
+        style={{ minHeight: reservedHeight }}
         className={cn(
           "relative flex w-full items-center justify-center",
           isImageRotated ? "aspect-square min-h-[300px]" : "min-h-[200px]"
@@ -400,6 +418,7 @@ function PdfPageThumbnailComponent({
                 pageNumber={pageNumber}
                 rotation={rotation}
                 onLoad={() => {
+                  releaseHeight();
                   setLoading(false);
                   setError(false);
                 }}
@@ -415,6 +434,7 @@ function PdfPageThumbnailComponent({
                 imageBitmap={imageBitmap}
                 pageNumber={pageNumber}
                 onLoad={() => {
+                  releaseHeight();
                   setLoading(false);
                   setError(false);
                 }}
@@ -429,6 +449,7 @@ function PdfPageThumbnailComponent({
               <Document
                 key={`${documentKey}-${pageNumber}`}
                 file={pdfFile}
+                options={PDF_DOCUMENT_OPTIONS}
                 suspense={false}
                 onLoadSuccess={onDocumentLoadSuccess}
                 onLoadError={onDocumentLoadError}
@@ -482,7 +503,10 @@ function PdfPageThumbnailComponent({
                         }
                         renderMode="canvas"
                         canvasRef={handlePageCanvasRef}
-                        onRenderSuccess={captureRenderedCanvas}
+                        onRenderSuccess={() => {
+                          releaseHeight();
+                          captureRenderedCanvas();
+                        }}
                         onRenderError={(error) => {
                           logger.logUnexpectedError("Page render error", error);
                           // Retry on worker messageHandler race; worker may not be ready yet.

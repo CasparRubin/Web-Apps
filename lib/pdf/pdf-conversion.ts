@@ -5,6 +5,7 @@
 
 import { safeRevokeObjectURL } from "./blob-url-utils";
 import { ERROR_TEMPLATES } from "./error-formatting";
+import { readJpegOrientation } from "./jpeg-orientation";
 
 import type { PDFDocument, PDFImage } from "pdf-lib";
 
@@ -42,10 +43,11 @@ async function createImageSourceFromArrayBuffer(
 }
 
 /**
- * Converts a generic image source to PNG bytes via DOM canvas.
+ * Redraws an image source as `outputType` via DOM canvas.
  */
-async function convertImageSourceToPngBufferWithDom(
-  source: ImageSource
+async function redrawImageWithDom(
+  source: ImageSource,
+  outputType: string
 ): Promise<ArrayBuffer> {
   if (typeof document === "undefined" || typeof Image === "undefined") {
     throw new Error("DOM image conversion is not available");
@@ -101,17 +103,18 @@ async function convertImageSourceToPngBufferWithDom(
           )
         );
       }
-    }, "image/png");
+    }, outputType);
   });
 
   return blob.arrayBuffer();
 }
 
 /**
- * Converts a generic image source to PNG bytes via OffscreenCanvas.
+ * Redraws an image source as `outputType` via OffscreenCanvas.
  */
-async function convertImageSourceToPngBufferWithOffscreenCanvas(
-  source: ImageSource
+async function redrawImageWithOffscreenCanvas(
+  source: ImageSource,
+  outputType: string
 ): Promise<ArrayBuffer> {
   if (
     typeof OffscreenCanvas === "undefined" ||
@@ -130,10 +133,24 @@ async function convertImageSourceToPngBufferWithOffscreenCanvas(
     }
     context2d.drawImage(bitmap, 0, 0);
 
-    const blob = await canvas.convertToBlob({ type: "image/png" });
+    const blob = await canvas.convertToBlob({ type: outputType });
     return blob.arrayBuffer();
   } finally {
     bitmap.close();
+  }
+}
+
+/** Redraws an image as `outputType`, applying its EXIF orientation. */
+async function redrawImage(
+  arrayBuffer: ArrayBuffer,
+  mimeType: string,
+  outputType: "image/png" | "image/jpeg"
+): Promise<ArrayBuffer> {
+  const source = await createImageSourceFromArrayBuffer(arrayBuffer, mimeType);
+  try {
+    return await redrawImageWithOffscreenCanvas(source, outputType);
+  } catch {
+    return redrawImageWithDom(source, outputType);
   }
 }
 
@@ -175,27 +192,21 @@ export async function convertImageToPdf(file: File): Promise<PDFDocument> {
       fileName.endsWith(".jpg") ||
       fileName.endsWith(".jpeg")
     ) {
-      const jpgImage = await pdf.embedJpg(arrayBuffer);
+      // pdf-lib embeds JPEG data as is and ignores the EXIF orientation.
+      const jpgImage = await pdf.embedJpg(
+        readJpegOrientation(arrayBuffer) === 1
+          ? arrayBuffer
+          : await redrawImage(arrayBuffer, "image/jpeg", "image/jpeg")
+      );
       imageEmbed = {
         embed: jpgImage,
         width: jpgImage.width,
         height: jpgImage.height,
       };
     } else {
-      const source = await createImageSourceFromArrayBuffer(
-        arrayBuffer,
-        file.type || "image/png"
+      const pngImage = await pdf.embedPng(
+        await redrawImage(arrayBuffer, file.type, "image/png")
       );
-
-      let pngBuffer: ArrayBuffer;
-      try {
-        pngBuffer =
-          await convertImageSourceToPngBufferWithOffscreenCanvas(source);
-      } catch {
-        pngBuffer = await convertImageSourceToPngBufferWithDom(source);
-      }
-
-      const pngImage = await pdf.embedPng(pngBuffer);
       imageEmbed = {
         embed: pngImage,
         width: pngImage.width,

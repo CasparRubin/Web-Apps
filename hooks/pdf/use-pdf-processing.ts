@@ -14,14 +14,12 @@ import {
   mergePagesOnMainThread,
   mergePartialFailureMessage,
 } from "@/lib/pdf/pdf-merge-pages";
-import { selectPdfProcessingPipeline } from "@/lib/pdf/pdf-processing-pipeline";
 import { PdfProcessingWorkerClient } from "@/lib/pdf/pdf-processing-worker-client";
 import { exportPageWithRotation } from "@/lib/pdf/pdf-rotation";
 import { computeEffectiveRotation } from "@/lib/pdf/pdf-rotation-math";
 import { withTimeoutAndSignal } from "@/lib/pdf/timeout-utils";
 
 // Types
-import type { PdfProcessingPipeline } from "@/lib/pdf/pdf-processing-pipeline";
 import type {
   WorkerSourceFile,
   WorkerUnifiedPage,
@@ -78,11 +76,7 @@ export function usePdfProcessing({
   const [isProcessing, setIsProcessing] = React.useState(false);
   const workerClientRef = React.useRef<PdfProcessingWorkerClient | null>(null);
   const abortControllerRef = React.useRef<AbortController | null>(null);
-  const pipelineOverrideRef = React.useRef<PdfProcessingPipeline | null>(null);
-  const pipelineSelection = React.useMemo(
-    () => selectPdfProcessingPipeline(),
-    []
-  );
+  const canUseWorkerRef = React.useRef(typeof Worker !== "undefined");
 
   // Track mounted state to prevent state updates after unmount
   const isMountedRef = React.useRef(true);
@@ -98,10 +92,6 @@ export function usePdfProcessing({
     };
   }, []);
 
-  const getActivePipeline = React.useCallback((): PdfProcessingPipeline => {
-    return pipelineOverrideRef.current ?? pipelineSelection.pipeline;
-  }, [pipelineSelection.pipeline]);
-
   const createAbortController = React.useCallback((): AbortController => {
     abortControllerRef.current?.abort();
     workerClientRef.current?.cancelAll();
@@ -116,8 +106,8 @@ export function usePdfProcessing({
   }, []);
 
   const downgradeToMainThread = React.useCallback((reason: string): void => {
-    logger.warn("Downgrading PDF processing pipeline to main-thread:", reason);
-    pipelineOverrideRef.current = "main-thread";
+    logger.warn("Downgrading PDF processing to the main thread:", reason);
+    canUseWorkerRef.current = false;
   }, []);
 
   const loadWorkerSourceFile = React.useCallback(
@@ -297,10 +287,9 @@ export function usePdfProcessing({
 
       try {
         const currentRotations = pageRotations;
-        const pipeline = getActivePipeline();
         let blob: Blob;
 
-        if (pipeline === "main-thread") {
+        if (!canUseWorkerRef.current) {
           blob = await extractPageMainThread(
             unifiedPageNumber,
             abortController.signal,
@@ -387,7 +376,6 @@ export function usePdfProcessing({
       createAbortController,
       downgradeToMainThread,
       extractPageMainThread,
-      getActivePipeline,
       getWorkerClient,
       loadWorkerSourceFile,
       onError,
@@ -408,9 +396,8 @@ export function usePdfProcessing({
    * space. For PDFs and 180° rotations, uses standard rotation metadata (including 0°
    * to clear inherited /Rotate when a page appears upright in the UI).
    *
-   * Processing strategy is pipeline-based:
-   * - `worker`: runs merge operations in a dedicated worker
-   * - `main-thread`: runs adaptive batch processing on the UI thread with browser yields
+   * Merges in a dedicated worker, or in batches on the main thread when workers are
+   * unavailable or fail.
    * Both paths preserve page order exactly as displayed in the UI.
    *
    * @throws {Error} If no files are loaded, all pages are deleted, or processing fails
@@ -451,11 +438,10 @@ export function usePdfProcessing({
       // Create lookup maps for O(1) access instead of O(n) Array.find()
       const pageMap = createPageMap(unifiedPages);
       const fileMap = createFileMap(pdfFiles);
-      const pipeline = getActivePipeline();
       let blob: Blob;
       let batchErrors: Array<{ pageNum: number; error: string }> = [];
 
-      if (pipeline === "main-thread") {
+      if (!canUseWorkerRef.current) {
         const result = await downloadMergedMainThread(
           abortController.signal,
           activePages,
@@ -564,7 +550,6 @@ export function usePdfProcessing({
     deletedPages,
     downloadMergedMainThread,
     downgradeToMainThread,
-    getActivePipeline,
     getWorkerClient,
     loadWorkerSourceFile,
     onError,

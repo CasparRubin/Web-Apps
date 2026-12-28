@@ -8,10 +8,11 @@ import * as React from "react";
 // Internal utilities
 import { yieldToBrowserIfNeeded } from "@/lib/pdf/batch-processing";
 import { safeRevokeObjectURL } from "@/lib/pdf/blob-url-utils";
-import { CACHE_LIMITS, FILE_LIMITS } from "@/lib/pdf/constants";
+import { FILE_LIMITS } from "@/lib/pdf/constants";
 import { formatValidationErrors } from "@/lib/pdf/error-formatting";
 import { processFile } from "@/lib/pdf/file-processing";
-import { getRecommendedCacheLimit } from "@/lib/pdf/memory-utils";
+import { getImageBitmapCache } from "@/lib/pdf/imagebitmap-cache";
+import { extendPageOrder } from "@/lib/pdf/page-order";
 import { convertImageToPdf } from "@/lib/pdf/pdf-conversion";
 import { loadPdfFromFile } from "@/lib/pdf/pdf-loading";
 import {
@@ -42,22 +43,6 @@ interface UsePdfFilesReturn {
   ) => Promise<PDFDocument>;
 }
 
-/** Evict least-recently-used documents until cache is within configured cap. */
-function enforcePdfCacheLimit(pdfCache: Map<string, PDFDocument>): void {
-  const cacheLimit = getRecommendedCacheLimit(
-    CACHE_LIMITS.MAX_CACHED_PDFS,
-    CACHE_LIMITS.MOBILE_MAX_CACHED_PDFS,
-    isMobileDevice()
-  );
-
-  while (pdfCache.size > cacheLimit) {
-    const oldestKey = pdfCache.keys().next().value;
-    if (!oldestKey) return;
-    pdfCache.delete(oldestKey);
-    logger.log(`Evicted cached PDF document due to cache cap: ${oldestKey}`);
-  }
-}
-
 /**
  * Applies a local upload throttle between uploads.
  * Returns after enforcing minimum delay between uploads.
@@ -84,10 +69,9 @@ async function enforceRateLimiting(
 async function processFileSafely(
   file: File,
   fileIndex: number,
-  pdfCache: Map<string, PDFDocument>,
   isMobile: boolean
 ): Promise<{ pdfFile: PdfFile } | { error: string }> {
-  const result = await processFile(file, fileIndex, pdfCache, isMobile);
+  const result = await processFile(file, fileIndex, isMobile);
 
   if ("error" in result) {
     logger.warn(`Could not process file '${file.name}':`, result.error);
@@ -146,7 +130,6 @@ export function usePdfFiles(): UsePdfFilesReturn {
   /**
    * Gets a cached PDF document or loads it if not in cache.
    * Caches the loaded PDF for future use to avoid redundant loading operations.
-   * For images, re-converts them to PDF if cache is missing.
    *
    * @param fileId - The unique identifier of the file
    * @param file - The File object to load if not cached
@@ -184,54 +167,26 @@ export function usePdfFiles(): UsePdfFilesReturn {
 
       const cached = pdfCacheRef.current.get(fileId);
       if (cached) {
-        // Update LRU access order by moving to end (most recently used)
-        // This prevents frequently accessed items from being evicted
-        pdfCacheRef.current.delete(fileId);
-        pdfCacheRef.current.set(fileId, cached);
         logger.log(
           `Retrieved cached PDF for ${fileType} file: "${file.name}" (ID: ${fileId})`
         );
         return cached;
       }
 
-      // For images, try to re-convert if cache is missing (fallback)
-      // This can happen when the cache was cleared or another flow evicted the entry.
-      if (fileType === "image") {
-        logger.warn(
-          `Cache miss for image: "${file.name}" (ID: ${fileId}). Re-converting...`
-        );
-        logger.warn(
-          "Available cache keys:",
-          Array.from(pdfCacheRef.current.keys())
-        );
-        try {
-          // Re-convert the image to PDF
-          const pdf = await convertImageToPdf(file);
-          pdfCacheRef.current.set(fileId, pdf);
-          enforcePdfCacheLimit(pdfCacheRef.current);
-          logger.log(
-            `Re-converted and cached image: "${file.name}" (ID: ${fileId})`
-          );
-          return pdf;
-        } catch (err) {
-          const errorMessage = err instanceof Error ? err.message : String(err);
-          throw new Error(
-            `Failed to convert image to PDF: "${file.name}" (ID: ${fileId}). ${errorMessage}`
-          );
-        }
-      }
-
-      // For PDFs, load from file
       try {
-        const pdf = await loadPdfFromFile(file);
+        const pdf =
+          fileType === "image"
+            ? await convertImageToPdf(file)
+            : await loadPdfFromFile(file);
         pdfCacheRef.current.set(fileId, pdf);
-        enforcePdfCacheLimit(pdfCacheRef.current);
-        logger.log(`Loaded and cached PDF: "${file.name}" (ID: ${fileId})`);
+        logger.log(
+          `Loaded and cached ${fileType} file: "${file.name}" (ID: ${fileId})`
+        );
         return pdf;
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : String(err);
         throw new Error(
-          `Failed to load PDF: "${file.name}" (ID: ${fileId}). ${errorMessage}`
+          `Failed to ${fileType === "image" ? "convert image to PDF" : "load PDF"}: "${file.name}" (ID: ${fileId}). ${errorMessage}`
         );
       }
     },
@@ -299,18 +254,12 @@ export function usePdfFiles(): UsePdfFilesReturn {
         // Yield to browser before processing (important for large files and mobile)
         await yieldToBrowserIfNeeded(file.size, isMobile, i > 0);
 
-        const result = await processFileSafely(
-          file,
-          fileIndex,
-          pdfCacheRef.current,
-          isMobile
-        );
+        const result = await processFileSafely(file, fileIndex, isMobile);
 
         if ("error" in result) {
           validationErrors.push(result.error);
         } else {
           pdfFilesToAdd.push(result.pdfFile);
-          enforcePdfCacheLimit(pdfCacheRef.current);
           logger.log(
             `Successfully processed file '${file.name}' (${i + 1}/${fileArray.length})`
           );
@@ -353,8 +302,9 @@ export function usePdfFiles(): UsePdfFilesReturn {
     const filesRef = pdfFilesRef;
 
     return () => {
-      // Clear PDF cache on unmount
+      // Clear PDF and thumbnail caches on unmount
       cacheRef.current.clear();
+      getImageBitmapCache().clear();
       logger.log("PDF cache cleared on unmount");
 
       // Revoke all blob URLs for current files
@@ -366,15 +316,9 @@ export function usePdfFiles(): UsePdfFilesReturn {
 
   // Update unified pages when files change
   React.useEffect(() => {
-    if (pdfFiles.length > 0) {
-      const newUnifiedPages = createUnifiedPages(pdfFiles);
-      setUnifiedPages(newUnifiedPages);
-      // Initialize page order as sequential
-      setPageOrder(newUnifiedPages.map((p) => p.unifiedPageNumber));
-    } else {
-      setUnifiedPages([]);
-      setPageOrder([]);
-    }
+    const newUnifiedPages = createUnifiedPages(pdfFiles);
+    setUnifiedPages(newUnifiedPages);
+    setPageOrder((prev) => extendPageOrder(prev, newUnifiedPages.length));
   }, [pdfFiles]);
 
   const removeFile = React.useCallback((fileId: string): void => {
@@ -401,6 +345,7 @@ export function usePdfFiles(): UsePdfFilesReturn {
       pdfCacheRef.current.clear();
       return [];
     });
+    getImageBitmapCache().clear();
     setUnifiedPages([]);
     setPageOrder([]);
   }, []);

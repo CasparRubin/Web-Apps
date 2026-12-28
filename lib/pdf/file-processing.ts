@@ -11,9 +11,9 @@ import { PDF_MAX_PAGES_PER_FILE } from "@/lib/config";
 
 import { yieldToBrowser } from "./batch-processing";
 import { safeRevokeObjectURL } from "./blob-url-utils";
-import { CACHE_LIMITS, PROCESSING } from "./constants";
+import { PROCESSING } from "./constants";
 import { ERROR_TEMPLATES } from "./error-formatting";
-import { getRecommendedCacheLimit, shouldYieldToBrowser } from "./memory-utils";
+import { shouldYieldToBrowser } from "./memory-utils";
 import { getPdfColor } from "./pdf-colors";
 import { createPdfErrorInfo, PdfErrorType } from "./pdf-errors";
 import { loadFileWithPreview } from "./pdf-utils";
@@ -21,48 +21,6 @@ import { determineFileType } from "./validation-utils";
 
 // Types
 import type { PdfFile, ProcessFileResult } from "./types";
-import type { PDFDocument } from "pdf-lib";
-
-/**
- * Evicts least recently used entry from cache using LRU (Least Recently Used) strategy.
- *
- * Cache eviction strategy (LRU):
- * - Map maintains insertion order in modern JavaScript, so first entry is least recently used
- * - When cache limit is reached, removes the least recently accessed entry (first in Map)
- * - Provides better cache hit rates than FIFO by keeping frequently used items
- * - Access order is updated when items are retrieved (via getCachedPdf in hook)
- *
- * How LRU works:
- * 1. New entries are added at the end (most recently used position)
- * 2. When an entry is accessed, it's moved to the end (most recently used)
- * 3. When cache is full, the first entry (least recently used) is evicted
- * 4. This ensures frequently accessed PDFs stay in cache longer
- *
- * Performance:
- * - Eviction: O(1) - just delete first entry
- * - Access update: O(1) - delete and re-add to end
- * - Better cache hit rates than FIFO for workloads with access patterns
- *
- * @param cache - The PDF cache map
- * @param maxSize - Maximum cache size
- * @returns The evicted key, or undefined if no eviction occurred
- */
-function evictLRUEntry(
-  cache: Map<string, PDFDocument>,
-  maxSize: number
-): string | undefined {
-  if (cache.size >= maxSize) {
-    const firstKey = cache.keys().next().value;
-    if (firstKey) {
-      cache.delete(firstKey);
-      logger.log(
-        `LRU cache limit reached (${maxSize}), evicted least recently used: ${firstKey}`
-      );
-      return firstKey;
-    }
-  }
-  return undefined;
-}
 
 /**
  * Generates a collision-resistant file ID.
@@ -75,14 +33,7 @@ function generateFileId(): string {
 
 /**
  * Processes a single file (PDF or image) and creates a PdfFile object.
- * Handles file loading, caching, and error handling.
- *
- * Cache eviction strategy (LRU):
- * - Uses Least Recently Used (LRU) eviction when cache is full
- * - Evicts oldest accessed entry when cache limit is reached
- * - Provides better cache hit rates than FIFO by keeping frequently used items
- * - Access order is updated when items are retrieved from cache
- * - Uses mobile-specific cache limits when isMobile is true
+ * Handles file loading and error handling.
  *
  * Browser yielding:
  * - Yields to browser before processing large files
@@ -91,14 +42,13 @@ function generateFileId(): string {
  *
  * @param file - The file to process
  * @param fileIndex - The index of the file (used for color assignment)
- * @param pdfCache - The PDF cache map to use for storing loaded PDFs
  * @param isMobile - Whether the device is mobile (default: false)
  * @returns Object containing the processed PdfFile or an error message
  *
  * @example
  * ```typescript
  * import { logger } from "@/lib/logger"
- * const result = await processFile(file, 0, pdfCache, true)
+ * const result = await processFile(file, 0, true)
  * if ('error' in result) {
  *   logger.logUnexpectedError("Processing failed", result.error)
  * } else {
@@ -110,7 +60,7 @@ function generateFileId(): string {
  * ```typescript
  * // Process multiple files
  * for (let i = 0; i < files.length; i++) {
- *   const result = await processFile(files[i], i, pdfCache, isMobile)
+ *   const result = await processFile(files[i], i, isMobile)
  *   if ('pdfFile' in result) {
  *     pdfFiles.push(result.pdfFile)
  *   }
@@ -120,7 +70,6 @@ function generateFileId(): string {
 export async function processFile(
   file: File,
   fileIndex: number,
-  pdfCache: Map<string, PDFDocument>,
   isMobile: boolean = false
 ): Promise<ProcessFileResult> {
   // Validate inputs
@@ -132,10 +81,6 @@ export async function processFile(
     return {
       error: `Invalid file index: ${fileIndex}. Must be a non-negative integer.`,
     };
-  }
-
-  if (!pdfCache || !(pdfCache instanceof Map)) {
-    return { error: "Invalid PDF cache provided. Expected a Map instance." };
   }
 
   const isPdf = determineFileType(file) === "pdf";
@@ -186,24 +131,10 @@ export async function processFile(
       };
     }
 
-    // Use mobile-specific cache limit
-    const cacheLimit = getRecommendedCacheLimit(
-      CACHE_LIMITS.MAX_CACHED_PDFS,
-      CACHE_LIMITS.MOBILE_MAX_CACHED_PDFS,
-      isMobile
-    );
-
-    const fileId = generateFileId();
-    evictLRUEntry(pdfCache, cacheLimit);
-    pdfCache.set(fileId, pdf);
-    logger.log(
-      `Cached PDF for ${fileType} file: "${file.name}" (ID: ${fileId}, cache size: ${pdfCache.size}/${cacheLimit})`
-    );
-
     const color = getPdfColor(fileIndex);
 
     const pdfFile: PdfFile = {
-      id: fileId,
+      id: generateFileId(),
       file,
       url,
       pageCount: count,

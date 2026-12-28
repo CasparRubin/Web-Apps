@@ -5,7 +5,7 @@
 
 import * as React from "react";
 
-import { INTERSECTION_OBSERVER, PDF_RENDER } from "@/lib/pdf/constants";
+import { INTERSECTION_OBSERVER } from "@/lib/pdf/constants";
 
 /**
  * Return type for useThumbnailIntersection hook.
@@ -15,6 +15,10 @@ interface UseThumbnailIntersectionReturn {
   readonly isVisible: boolean;
   /** Whether thumbnail should be unmounted (far off-screen) */
   readonly shouldUnmount: boolean;
+  /** Height to hold until the content is back, so unloading never moves the page */
+  readonly reservedHeight: number | undefined;
+  /** Call once the content is rendered */
+  readonly releaseHeight: () => void;
   /** Ref to attach to thumbnail element */
   readonly thumbnailRef: React.RefObject<HTMLDivElement | null>;
 }
@@ -30,6 +34,11 @@ interface UseThumbnailIntersectionReturn {
 export function useThumbnailIntersection(): UseThumbnailIntersectionReturn {
   const [isVisible, setIsVisible] = React.useState(false);
   const [shouldUnmount, setShouldUnmount] = React.useState(false);
+  const [reservedHeight, setReservedHeight] = React.useState<number>();
+  const releaseHeight = React.useCallback(
+    () => setReservedHeight(undefined),
+    []
+  );
   const thumbnailRef = React.useRef<HTMLDivElement>(null);
 
   // Intersection Observer for lazy loading and memory management
@@ -44,28 +53,15 @@ export function useThumbnailIntersection(): UseThumbnailIntersectionReturn {
         if (!entry) return;
         if (entry.isIntersecting) {
           setIsVisible(true);
-          setShouldUnmount(false);
         } else {
-          // Unmount when far off-screen to free memory
-          // Calculate distance from viewport
-          const rect = entry.boundingClientRect;
-          const viewportHeight = window.innerHeight;
-          const viewportTop = 0;
-          const viewportBottom = viewportHeight;
-
-          // Check if element is far above or below viewport
-          const isFarAbove =
-            rect.bottom < viewportTop - PDF_RENDER.UNMOUNT_DISTANCE;
-          const isFarBelow =
-            rect.top > viewportBottom + PDF_RENDER.UNMOUNT_DISTANCE;
-
-          if (isFarAbove || isFarBelow) {
-            setShouldUnmount(true);
-          }
+          setReservedHeight(entry.boundingClientRect.height || undefined);
         }
+        setShouldUnmount(!entry.isIntersecting);
       },
       {
         rootMargin: INTERSECTION_OBSERVER.LOAD_MARGIN,
+        // Pages scroll inside the tool canvas, which rootMargin does not reach.
+        scrollMargin: INTERSECTION_OBSERVER.LOAD_MARGIN,
         threshold: INTERSECTION_OBSERVER.THRESHOLD,
       }
     );
@@ -80,6 +76,8 @@ export function useThumbnailIntersection(): UseThumbnailIntersectionReturn {
   return {
     isVisible,
     shouldUnmount,
+    reservedHeight,
+    releaseHeight,
     thumbnailRef,
   };
 }

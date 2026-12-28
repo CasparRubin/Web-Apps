@@ -73,8 +73,8 @@ export const THUMBNAIL_DIMENSIONS = {
  * Intersection Observer configuration
  */
 export const INTERSECTION_OBSERVER = {
-  /** Root margin for loading thumbnails (start loading before visible) */
-  LOAD_MARGIN: "200px",
+  /** Distance from the viewport at which thumbnails load and unload */
+  LOAD_MARGIN: "500px",
   /** Threshold for intersection detection */
   THRESHOLD: 0.01,
 } as const;
@@ -109,8 +109,6 @@ export const PDF_RENDER = {
   RENDER_RETRY_DELAY: 1000,
   /** Extra next-macrotask yield before page render after document ready (ms); 0 = no extra wait */
   PAGE_RENDER_DELAY: 0,
-  /** Distance in pixels from viewport before unmounting thumbnails */
-  UNMOUNT_DISTANCE: 500,
 } as const;
 
 /**
@@ -119,16 +117,6 @@ export const PDF_RENDER = {
 export const FILE_LIMITS = {
   /** Minimum delay between uploads in milliseconds */
   UPLOAD_RATE_LIMIT: 100,
-} as const;
-
-/**
- * Cache management limits
- */
-export const CACHE_LIMITS = {
-  /** Maximum number of PDF documents to cache in memory (desktop) */
-  MAX_CACHED_PDFS: 50,
-  /** Maximum number of PDF documents to cache in memory (mobile) */
-  MOBILE_MAX_CACHED_PDFS: 20,
 } as const;
 
 /**

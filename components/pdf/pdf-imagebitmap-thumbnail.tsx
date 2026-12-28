@@ -43,7 +43,8 @@ export function PdfImageBitmapThumbnail({
   // Draw ImageBitmap to canvas
   React.useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !imageBitmap) {
+    // A closed bitmap has no size and would blank the canvas or throw.
+    if (!canvas || !imageBitmap || imageBitmap.width === 0) {
       return;
     }
 

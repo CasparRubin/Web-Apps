@@ -86,39 +86,6 @@ export function isMemoryPressureHigh(threshold: number = 80): boolean | null {
 }
 
 /**
- * Gets recommended cache limit based on available memory.
- *
- * @param defaultLimit - Default cache limit
- * @param mobileLimit - Mobile cache limit
- * @param isMobile - Whether device is mobile
- * @returns Recommended cache limit
- */
-export function getRecommendedCacheLimit(
-  defaultLimit: number,
-  mobileLimit: number,
-  isMobile: boolean
-): number {
-  // Start with device-specific default
-  let limit = isMobile ? mobileLimit : defaultLimit;
-
-  // Adjust based on memory pressure if available
-  const memory = getMemoryInfo();
-  if (memory?.jsHeapSizeLimit) {
-    const usage = getMemoryUsagePercent();
-    if (usage !== null) {
-      // Reduce cache limit if memory usage is high
-      if (usage >= 80) {
-        limit = Math.floor(limit * 0.5); // Reduce to 50%
-      } else if (usage >= 60) {
-        limit = Math.floor(limit * 0.75); // Reduce to 75%
-      }
-    }
-  }
-
-  return Math.max(1, limit); // Ensure at least 1
-}
-
-/**
  * Determines if yielding to browser is recommended based on memory pressure.
  *
  * @param fileSizeBytes - Size of file being processed (optional)

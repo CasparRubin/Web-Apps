@@ -8,6 +8,9 @@ import process from "node:process";
 
 const UNHASHED_FILES = [
   "/pdf.worker.min.mjs",
+  "/pdfjs/wasm/jbig2.wasm",
+  "/pdfjs/wasm/openjpeg.wasm",
+  "/pdfjs/wasm/qcms_bg.wasm",
   "/icons/helvety-192.png",
   "/icons/helvety-512.png",
 ];

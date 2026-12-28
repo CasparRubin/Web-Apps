@@ -5,11 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import * as React from "react";
 
 import { usePageDragDrop } from "@/hooks/pdf/use-page-drag-drop";
-import {
-  areArraysEqual,
-  areSetsEqual,
-  areRotationsEqual,
-} from "@/lib/pdf/comparison-utils";
 import { createPageActions } from "@/lib/pdf/page-actions";
 import { addOklchAlpha } from "@/lib/pdf/pdf-colors";
 import {
@@ -42,7 +37,7 @@ interface PdfPageGridProps {
 }
 
 /** Renders the list of page thumbnails with drag-drop reorder, actions, and accessibility. */
-function PdfPageGridComponent({
+export function PdfPageGrid({
   pdfFiles,
   unifiedPages,
   pageOrder,
@@ -245,7 +240,7 @@ function PdfPageGridComponent({
             <article
               key={page.id}
               draggable
-              role="button"
+              role="listitem"
               tabIndex={0}
               aria-label={pageLabel}
               aria-describedby={pageDescriptionId}
@@ -255,6 +250,8 @@ function PdfPageGridComponent({
               onDrop={(e) => dragDrop.handleDrop(e, index)}
               onDragEnd={dragDrop.handleDragEnd}
               onKeyDown={(e: React.KeyboardEvent<HTMLElement>) => {
+                if (e.target !== e.currentTarget) return;
+
                 // Helper function to announce page reordering to screen readers
                 const announceReorder = (
                   direction: string,
@@ -268,15 +265,8 @@ function PdfPageGridComponent({
                   }
                 };
 
-                // Keyboard navigation for drag and drop
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  // Space or Enter activates the page item
-                  // Action buttons are accessible via tab navigation
-                  // Focus remains on the page item for keyboard users
-                }
                 // Arrow key navigation for reordering
-                else if (e.key === "ArrowUp" && index > 0) {
+                if (e.key === "ArrowUp" && index > 0) {
                   e.preventDefault();
                   handleMoveUp(index);
                   announceReorder("up", index);
@@ -367,96 +357,3 @@ function PdfPageGridComponent({
     </>
   );
 }
-
-/**
- * Custom comparison function for React.memo to optimize re-renders.
- * Only re-renders when props actually change.
- *
- * Optimized comparison order (fastest to slowest):
- * 1. Primitives (isProcessing, columns) - O(1)
- * 2. Function references - O(1), usually stable
- * 3. Array references - O(1) if same reference
- * 4. Array lengths - O(1)
- * 5. Array content comparison - O(n) where n is array length
- * 6. Set size and content - O(n) where n is set size
- * 7. Object key/value comparison - O(n) where n is object keys
- *
- * Performance notes:
- * - Re-renders occur when: props change, arrays are recreated with different content,
- *   deleted pages change, rotations change, or callback functions change
- * - Early short-circuiting prevents expensive deep comparisons when possible
- */
-function arePropsEqual(
-  prevProps: PdfPageGridProps,
-  nextProps: PdfPageGridProps
-): boolean {
-  // 1. Compare primitive values first (fastest check - O(1))
-  if (
-    prevProps.isProcessing !== nextProps.isProcessing ||
-    prevProps.columns !== nextProps.columns
-  ) {
-    return false;
-  }
-
-  // 2. Compare function references early (O(1), usually stable but check before expensive ops)
-  if (
-    prevProps.onReorder !== nextProps.onReorder ||
-    prevProps.onToggleDelete !== nextProps.onToggleDelete ||
-    prevProps.onRotate !== nextProps.onRotate ||
-    prevProps.onResetRotation !== nextProps.onResetRotation ||
-    prevProps.onExtract !== nextProps.onExtract
-  ) {
-    return false;
-  }
-
-  // 3. Compare array references (very fast - O(1) if same reference)
-  if (
-    prevProps.pdfFiles === nextProps.pdfFiles &&
-    prevProps.unifiedPages === nextProps.unifiedPages &&
-    prevProps.pageOrder === nextProps.pageOrder
-  ) {
-    // Arrays are same reference - only need to check Sets and objects
-    return (
-      areSetsEqual(prevProps.deletedPages, nextProps.deletedPages) &&
-      areRotationsEqual(prevProps.pageRotations, nextProps.pageRotations)
-    );
-  }
-
-  // 4. Array references differ - check lengths first (fast check - O(1))
-  if (
-    prevProps.pageOrder.length !== nextProps.pageOrder.length ||
-    prevProps.pdfFiles.length !== nextProps.pdfFiles.length ||
-    prevProps.unifiedPages.length !== nextProps.unifiedPages.length
-  ) {
-    return false;
-  }
-
-  // 5. Compare page order contents (O(n) where n is pageOrder length)
-  if (!areArraysEqual(prevProps.pageOrder, nextProps.pageOrder)) {
-    return false;
-  }
-
-  // 6. Arrays have same length and order, but different references
-  // Assume they need re-render for safety (deep comparison would be expensive)
-  if (
-    prevProps.pdfFiles !== nextProps.pdfFiles ||
-    prevProps.unifiedPages !== nextProps.unifiedPages
-  ) {
-    return false;
-  }
-
-  // 7. Check if deleted pages changed (O(n) where n is set size)
-  if (!areSetsEqual(prevProps.deletedPages, nextProps.deletedPages)) {
-    return false;
-  }
-
-  // 8. Check if rotations changed (O(n) where n is rotation keys)
-  if (!areRotationsEqual(prevProps.pageRotations, nextProps.pageRotations)) {
-    return false;
-  }
-
-  return true;
-}
-
-// Memoize component to prevent unnecessary re-renders
-export const PdfPageGrid = React.memo(PdfPageGridComponent, arePropsEqual);

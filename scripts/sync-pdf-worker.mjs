@@ -1,5 +1,6 @@
 /**
- * Copy pdfjs-dist's bundled worker into `public/` for static serving.
+ * Copy pdfjs-dist's bundled worker and the decoders, character maps and fonts
+ * it loads on demand into `public/` for static serving.
  * Resolves pdfjs-dist from react-pdf's dependency tree (runtime API source).
  *
  * Run from the repository root: `bun run sync:pdf-worker`.
@@ -14,6 +15,8 @@ import {
   PDFJS_SOURCE_LABEL,
   resolvePdfJsForReactPdf,
 } from "./resolve-pdfjs-for-react-pdf.mjs";
+
+const PDFJS_ASSET_DIRS = ["wasm", "cmaps", "standard_fonts"];
 
 /**
  * Atomically replace `destination` with `temporary` (Windows-safe when the
@@ -44,7 +47,7 @@ async function replaceFile(temporary, destination) {
  * @param {string} [cwd]
  */
 export async function syncPdfWorker(cwd = process.cwd()) {
-  const { version, workerSourcePath } = resolvePdfJsForReactPdf(cwd);
+  const { version, pdfjsRoot, workerSourcePath } = resolvePdfJsForReactPdf(cwd);
   const publicDir = path.join(cwd, "public");
   const destinationPath = path.join(publicDir, "pdf.worker.min.mjs");
   const metaPath = path.join(publicDir, "pdf.worker.meta.json");
@@ -55,6 +58,15 @@ export async function syncPdfWorker(cwd = process.cwd()) {
   await mkdir(publicDir, { recursive: true });
   await cp(workerSourcePath, tmpDestinationPath);
   await replaceFile(tmpDestinationPath, destinationPath);
+
+  const assetsDir = path.join(publicDir, "pdfjs");
+  await rm(assetsDir, { recursive: true, force: true });
+  for (const dir of PDFJS_ASSET_DIRS) {
+    await cp(path.join(pdfjsRoot, dir), path.join(assetsDir, dir), {
+      recursive: true,
+    });
+  }
+
   await writeFile(
     tmpMetaPath,
     `${JSON.stringify(
@@ -69,7 +81,7 @@ export async function syncPdfWorker(cwd = process.cwd()) {
   await replaceFile(tmpMetaPath, metaPath);
 
   console.log(
-    `Synced pdf.worker.min.mjs (pdfjs-dist@${version} via ${PDFJS_SOURCE_LABEL})`
+    `Synced pdf.worker.min.mjs and pdfjs assets (pdfjs-dist@${version} via ${PDFJS_SOURCE_LABEL})`
   );
 }
 
@@ -79,7 +91,7 @@ const isDirectRun =
 
 if (isDirectRun) {
   syncPdfWorker().catch((error) => {
-    console.error("Failed to sync pdf.worker.min.mjs:", error);
+    console.error("Failed to sync pdfjs files:", error);
     process.exit(1);
   });
 }
