@@ -54,7 +54,11 @@ export function TextEditOverlay({
           event.preventDefault();
           onCancel();
         }
-        if (event.key === "Enter" && !event.shiftKey) {
+        if (
+          event.key === "Enter" &&
+          !event.shiftKey &&
+          !event.nativeEvent.isComposing
+        ) {
           event.preventDefault();
           onCommit(event.currentTarget.value);
         }

@@ -13,6 +13,9 @@ import type {
   HighlightElement,
 } from "./editor-types";
 
+// The stage is drawn in image pixels, so extra device pixels only cost memory.
+Konva.pixelRatio = 1;
+
 /** Returns the committed crop, or a full-image rect when no crop is set. */
 function getExportCrop(
   state: EditorState,

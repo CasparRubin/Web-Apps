@@ -99,12 +99,14 @@ export function BlurNode({
       draggable={draggable}
       onClick={onSelect}
       onTap={onSelect}
+      onDragStart={onSelect}
       onDragEnd={(event) => {
         onChange({
           x: event.target.x() + crop.x,
           y: event.target.y() + crop.y,
         });
       }}
+      onTransformStart={onSelect}
       onTransformEnd={(event) => {
         const node = event.target;
         const scaleX = node.scaleX();
@@ -284,12 +286,14 @@ export function HighlightNode({
       y={y}
       onClick={onSelect}
       onTap={onSelect}
+      onDragStart={onSelect}
       onDragEnd={(event) => {
         onChange({
           x: event.target.x() + crop.x,
           y: event.target.y() + crop.y,
         });
       }}
+      onTransformStart={onSelect}
       onTransformEnd={(event) => {
         const node = event.target;
         const scaleX = node.scaleX();
@@ -365,12 +369,14 @@ export function BorderNode({
       draggable={draggable}
       onClick={onSelect}
       onTap={onSelect}
+      onDragStart={onSelect}
       onDragEnd={(event) => {
         onChange({
           x: event.target.x() + crop.x,
           y: event.target.y() + crop.y,
         });
       }}
+      onTransformStart={onSelect}
       onTransformEnd={(event) => {
         const node = event.target;
         const scaleX = node.scaleX();
@@ -463,6 +469,7 @@ export function ArrowNode({
       draggable={draggable}
       onClick={onSelect}
       onTap={onSelect}
+      onDragStart={onSelect}
       onDragEnd={(event) => {
         const dx = event.target.x();
         const dy = event.target.y();
@@ -673,6 +680,7 @@ export function TextNode({
       draggable={draggable}
       onClick={onSelect}
       onTap={onSelect}
+      onDragStart={onSelect}
       onDblClick={onEdit}
       onDblTap={onEdit}
       onDragEnd={(event) => {
@@ -681,6 +689,7 @@ export function TextNode({
           y: event.target.y() + crop.y,
         });
       }}
+      onTransformStart={onSelect}
       onTransformEnd={(event) => {
         const node = event.target as Konva.Text;
         onChange({

@@ -99,6 +99,40 @@ interface ImageEditorInspectorPanelProps {
   readonly resize?: ResizeToolProperties | null;
 }
 
+/** Number input that keeps unfinished typing, such as an empty field, until blur. */
+function NumberInput({
+  value,
+  min,
+  onValueChange,
+  ...props
+}: {
+  readonly id: string;
+  readonly value: number;
+  readonly min: number;
+  readonly step?: number;
+  readonly onValueChange: (value: number) => void;
+  readonly className?: string;
+  readonly "aria-label"?: string;
+}): React.JSX.Element {
+  const [draft, setDraft] = React.useState<string | null>(null);
+
+  return (
+    <Input
+      {...props}
+      type="number"
+      min={min}
+      value={draft ?? value}
+      onChange={(event) => {
+        const text = event.target.value;
+        const isValid = text !== "" && Number(text) >= min;
+        setDraft(isValid ? null : text);
+        if (isValid) onValueChange(Number(text));
+      }}
+      onBlur={() => setDraft(null)}
+    />
+  );
+}
+
 /** Label + slider + numeric input row (preserves precision while staying compact). */
 function SliderNumericRow({
   id,
@@ -137,18 +171,12 @@ function SliderNumericRow({
           {label}
         </label>
         <div className="flex items-center gap-1">
-          <Input
+          <NumberInput
             id={inputId}
-            type="number"
             min={min}
             step={step}
             value={value}
-            onChange={(event) => {
-              const next = Number(event.target.value);
-              if (Number.isFinite(next) && next >= min) {
-                onChange(next);
-              }
-            }}
+            onValueChange={onChange}
             className="h-6 w-14 px-1.5 text-right font-mono text-[11px] tabular-nums"
             aria-label={`${label} value`}
           />
@@ -822,17 +850,11 @@ function RectDimensionsInputs({
         >
           W
         </label>
-        <Input
+        <NumberInput
           id="prop-width"
-          type="number"
           min={4}
           value={Math.round(width)}
-          onChange={(event) => {
-            const next = Number(event.target.value);
-            if (Number.isFinite(next)) {
-              onChangeWidth(Math.max(4, next));
-            }
-          }}
+          onValueChange={onChangeWidth}
           className="h-7 px-2 font-mono text-xs tabular-nums"
         />
       </div>
@@ -843,17 +865,11 @@ function RectDimensionsInputs({
         >
           H
         </label>
-        <Input
+        <NumberInput
           id="prop-height"
-          type="number"
           min={4}
           value={Math.round(height)}
-          onChange={(event) => {
-            const next = Number(event.target.value);
-            if (Number.isFinite(next)) {
-              onChangeHeight(Math.max(4, next));
-            }
-          }}
+          onValueChange={onChangeHeight}
           className="h-7 px-2 font-mono text-xs tabular-nums"
         />
       </div>

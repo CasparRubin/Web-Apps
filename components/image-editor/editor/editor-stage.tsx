@@ -385,10 +385,12 @@ export function EditorStage({
   useEffect(() => {
     if (!drawStart) return;
 
-    const handleWindowMove = () => {
+    const handleWindowMove = (event: MouseEvent) => {
+      stageRef.current?.setPointersPositions(event);
       handleStageMouseMove();
     };
-    const handleWindowUp = () => {
+    const handleWindowUp = (event: MouseEvent) => {
+      stageRef.current?.setPointersPositions(event);
       handleStageMouseUp();
     };
 
