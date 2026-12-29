@@ -6,7 +6,7 @@ export const SITE_URL = "https://helvety.com" as const;
 export const CONTACT_EMAIL = "contact@helvety.com" as const;
 export const GITHUB_ORG_URL = "https://github.com/Helvety-by-Rubin" as const;
 export const HELVETY_REPO_URL =
-  "https://github.com/CasparRubin/helvety" as const;
+  "https://github.com/CasparRubin/Web-Apps" as const;
 
 export const COMPANY = {
   name: "Helvety by Rubin",

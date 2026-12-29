@@ -6,7 +6,7 @@ No Helvety agent rules live in this repository. All guidance for AI coding agent
 (Antigravity, Claude Code, OpenCode, Cursor/GrokBuild, GitHub Copilot, etc.) lives in the
 private `Helvety-by-Rubin/Core` repository.
 
-**Repo key:** `helvety`
+**Repo key:** `web-apps`
 
 ## Resolve Core (first match wins)
 
@@ -18,7 +18,7 @@ private `Helvety-by-Rubin/Core` repository.
 ## Read (lazy — load only what the task needs)
 
 1. `AGENTS.md` (rules + on-demand routing table)
-2. `repos/helvety.md` (stack, commands, gates, constraints)
+2. `repos/web-apps.md` (stack, commands, gates, constraints)
 3. Other Core documents only when relevant to the task.
 
 Navigation only: never add durable rules here; record them in Core.
