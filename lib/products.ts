@@ -504,7 +504,7 @@ export const PRODUCTS: readonly Product[] = [
     platforms: ["Modern Web Browsers"],
     platformTargets: [{ id: "browser", label: "Modern Web Browsers" }],
     releaseDate: "2026-07-04",
-    updated: "2026-12-28",
+    updated: "2026-12-29",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Open Image Editor",
@@ -627,7 +627,7 @@ export const PRODUCTS: readonly Product[] = [
     platforms: ["Modern Web Browsers"],
     platformTargets: [{ id: "browser", label: "Modern Web Browsers" }],
     releaseDate: "2025-09-14",
-    updated: "2026-12-28",
+    updated: "2026-12-29",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Open PDF Tools",
