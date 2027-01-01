@@ -17,6 +17,7 @@ import {
 import {
   COMPANY,
   CONTACT_EMAIL,
+  MAGUNA_COMMANDS,
   POWER_PLATFORM_CONFIGURATOR,
   SERVICE_AREA,
 } from "@/lib/config";
@@ -126,10 +127,7 @@ export default function PrivacyPage() {
             app updates. Automatic app update checks can be turned off. The
             optional media pack downloads tools for music and local LoRA
             training from GitHub and Python package repositories, including PyPI
-            and, on some systems, PyTorch. Code asks for approval before each
-            write, edit or command. Auto runs them without asking. In both
-            modes, commands run with your permissions and can access the network
-            and files outside the project.
+            and, on some systems, PyTorch. {MAGUNA_COMMANDS}
           </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">

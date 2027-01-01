@@ -8,6 +8,9 @@ export const GITHUB_ORG_URL = "https://github.com/Helvety-by-Rubin" as const;
 export const HELVETY_REPO_URL =
   "https://github.com/CasparRubin/Web-Apps" as const;
 
+export const MAGUNA_COMMANDS =
+  "Code asks before each write, edit, or command. Auto runs them without asking. In both modes, commands run without a sandbox and can use your permissions to access the network and files outside the project.";
+
 export const COMPANY = {
   name: "Helvety by Rubin",
   shortName: "Helvety",

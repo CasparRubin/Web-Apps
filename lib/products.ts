@@ -1,6 +1,7 @@
 import {
   HELVETY_REPO_URL,
   IMAGE_FILE_SIZE_LIMIT_COPY,
+  MAGUNA_COMMANDS,
   PDF_WORKSPACE_LIMITS_COPY,
   POWER_PLATFORM_CONFIGURATOR,
 } from "./config";
@@ -316,9 +317,9 @@ export const PRODUCTS: readonly Product[] = [
     name: "Maguna",
     seoTitle: "Maguna: Run Open-Weight AI Models Locally",
     tagline:
-      "Local desktop harness for open-weight chat, code, image & speech models",
+      "Local desktop harness for open-weight chat, code, image, video & audio models",
     shortDescription:
-      "Cross-platform desktop app for running open-weight chat, code, image, and speech models locally on your device with hardware-aware recommendations and scoped projects.",
+      "Cross-platform desktop app for running open-weight chat, code, image, video, and audio models locally on your device with hardware-aware recommendations and scoped projects.",
     category: "desktop",
     categoryLabel: "Desktop App",
     runsOn: "Windows, macOS & Linux",
@@ -329,7 +330,7 @@ export const PRODUCTS: readonly Product[] = [
       { id: "linux", label: "Linux" },
     ],
     releaseDate: "2026-12-08",
-    updated: "2026-12-28",
+    updated: "2027-01-01",
     license: "AGPL-3.0-or-later",
     primaryAction: {
       label: "Download on GitHub",
@@ -356,12 +357,12 @@ export const PRODUCTS: readonly Product[] = [
     downloadNote: "The macOS version needs Apple Silicon.",
     githubUrl: "https://github.com/Helvety-by-Rubin/Maguna",
     intro:
-      "Chat, code, create images, and work with speech using open-weight models that run on your own device. Free, without an account, and your prompts and files are not sent to Helvety.",
+      "Chat, code, create images and videos, and work with audio using open-weight models that run on your own device. Free, without an account, and your prompts and files are not sent to Helvety.",
     sections: [
       {
         heading: "Privacy by architecture",
         kind: "paragraph",
-        body: "Inference runs 100% on your device via managed llama.cpp and stable-diffusion.cpp sidecars. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine and app updates. Automatic app update checks can be turned off. Commands you approve in Code mode can use the network themselves.",
+        body: `Inference runs 100% on your device via managed llama.cpp and stable-diffusion.cpp sidecars. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine and app updates. Automatic app update checks can be turned off. The optional media pack downloads tools for music and local LoRA training. ${MAGUNA_COMMANDS}`,
       },
       {
         heading: "Workflow highlights",
@@ -370,11 +371,11 @@ export const PRODUCTS: readonly Product[] = [
           "Managed llama.cpp and stable-diffusion.cpp sidecars with no Python or Docker setup.",
           "Hardware-aware model library detecting NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM.",
           "Curated open-weight catalog (Muse Glimmer 1.5, Qwen 4, Qwen 3.5, Gemma 4, Z-Image-Turbo, Kokoro, Qwen3-TTS, Cohere Transcribe 2.0) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
-          "Chat, Translate, Q&A, and Code presets with per-conversation reasoning effort (Low, High, and Direct where the model supports it) and collapsible thought traces.",
+          "Chat, Translate, Q&A, Code, and Auto presets with per-conversation reasoning effort (Low, High, and Direct where the model supports it) and collapsible thought traces.",
           "Image input: attach or paste up to 4 images per message when the loaded model can read them.",
-          "Local image generation, and text-to-speech with preset voices and optional voice cloning from a reference clip.",
+          "Local image and video generation, music, and text-to-speech with preset voices and optional voice cloning from a reference clip.",
           "Speech-to-text for recordings in 14 languages with automatic language detection.",
-          "Scoped local projects: file tools stay inside the folders you attach, and every write, edit, and command needs your approval. Approved commands are not sandboxed and run with your user permissions.",
+          "Attach project folders to limit where file tools can read and write. This limit does not apply to shell commands.",
         ],
       },
       {
@@ -388,11 +389,11 @@ export const PRODUCTS: readonly Product[] = [
       "Automatic NVIDIA GPU VRAM, Apple Silicon unified memory, and RAM detection",
       "Curated GGUF catalog with resumable multi-shard Hugging Face downloads",
       "Custom Hugging Face model URLs and local .gguf file import",
-      "Chat, Translate, Q&A, and Code presets",
+      "Chat, Translate, Q&A, Code, and Auto presets",
       "Image input for models that can read images",
-      "Local image generation, text-to-speech, and speech-to-text",
+      "Local image, video, and music generation, text-to-speech, and speech-to-text",
       "Per-conversation reasoning effort control with collapsible thought traces",
-      "Scoped local project folders with approval for every write, edit, and command",
+      "Project folders with approval prompts in Code mode and automatic execution in Auto mode",
       "Windows, macOS, and Linux builds",
     ],
     requirements: [
@@ -445,7 +446,7 @@ export const PRODUCTS: readonly Product[] = [
         id: "code",
         label: "Code",
         heading: "Let it work on your code, step by step",
-        body: "Attach the folders of a project and describe a change. File tools stay inside those folders, and every edit and command waits for your approval. Approved commands run with your user permissions.",
+        body: "Attach the folders of a project and describe a change. In Code mode, review each proposed edit or command before it runs. Auto mode skips this step.",
         image: { src: "/maguna/code.webp", width: 2560, height: 1440 },
         alt: "Maguna reads a file in a small project, shows the proposed edit before and after, and waits for Approve or Reject.",
         video: "/maguna/code.mp4",
