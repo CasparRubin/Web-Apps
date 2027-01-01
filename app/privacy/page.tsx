@@ -98,7 +98,11 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-foreground">SPO Explorer:</strong> Runs
             inside your Microsoft 365 tenant under Microsoft&apos;s hosting and
-            your organization&apos;s policies.
+            your organization&apos;s policies. It queries SharePoint Search for
+            sites you can access. Your browser saves favorites and settings in
+            local storage. The tab stores search results in session storage and
+            reuses them for up to five minutes. Refresh discards the cached list
+            before requesting new results.
           </li>
           <li>
             <strong className="text-foreground">Screen Tools:</strong> Desktop
@@ -115,19 +119,24 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-foreground">Maguna:</strong> Desktop app
             where model inference, prompts, conversations, attached images,
-            recordings and their transcripts, generated images and speech, voice
-            reference clips, and scoped project files stay on your device. It
-            connects to Hugging Face when you download models, and to GitHub to
-            download its local engines and check for engine and app updates.
-            Automatic app update checks can be turned off. Commands you approve
-            in Code mode run with your user permissions and can use the network
-            themselves.
+            recordings and their transcripts, generated images, videos, music
+            and speech, voice reference clips, and scoped project files stay on
+            your device. It connects to Hugging Face when you download models,
+            and to GitHub to download its local engines and check for engine and
+            app updates. Automatic app update checks can be turned off. The
+            optional media pack downloads tools for music and local LoRA
+            training from GitHub and Python package repositories, including PyPI
+            and, on some systems, PyTorch. Code asks for approval before each
+            write, edit or command. Auto runs them without asking. In both
+            modes, commands run with your permissions and can access the network
+            and files outside the project.
           </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">
           <strong className="text-foreground">AI model training:</strong> We
           never use files opened in PDF Tools, Image Editor, Screen Tools, or
-          Maguna to train AI models. Those files remain strictly on your device.
+          Maguna to train AI models. You can choose to train a LoRA on your own
+          device in Maguna.
         </p>
       </LegalSection>
 
@@ -186,7 +195,8 @@ export default function PrivacyPage() {
 
       <LegalSection id="cookies" title="4. Cookies and Local Storage">
         <p className="text-muted-foreground text-sm leading-relaxed">
-          We do not set any cookies or save any preferences in your browser.
+          The helvety.com website does not set cookies or save preferences in
+          your browser.
         </p>
         <p className="text-muted-foreground text-sm leading-relaxed">
           If you install PDF Tools or Image Editor as an app, your browser

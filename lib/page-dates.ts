@@ -12,7 +12,7 @@ export const PAGE_UPDATED = {
   pdf: "2026-12-28",
   imageEditor: "2026-12-28",
   impressum: "2026-12-24",
-  privacy: "2026-12-28",
+  privacy: "2027-01-01",
   terms: "2026-12-24",
 } as const;
 
