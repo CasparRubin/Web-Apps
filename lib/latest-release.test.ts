@@ -30,6 +30,20 @@ describe("latest release downloads", () => {
     }
   });
 
+  it("links the SPO Explorer button to the four-part release package", async () => {
+    const spo = getAllProducts().find(
+      (item) => item.slug === "helvety-spo-explorer"
+    );
+    if (!spo?.releasePackage) throw new Error("Missing SPO Explorer package");
+    expect(spo.primaryAction.href).toBe(
+      `/solutions/api/packages/${spo.releasePackage.id}/download`
+    );
+    mockGitHub(`${spo.githubUrl}/releases/tag/v2.3.0.8`);
+    expect(await resolveLatestDownload(spo, spo.releasePackage)).toBe(
+      `${spo.githubUrl}/releases/download/v2.3.0.8/helvety-spo-explorer-2.3.0.8.sppkg`
+    );
+  });
+
   it("returns null when the file or the release is missing", async () => {
     mockGitHub(`${product.githubUrl}/releases/tag/v1.0.0`, 404);
     expect(await resolveLatestDownload(product, download)).toBeNull();

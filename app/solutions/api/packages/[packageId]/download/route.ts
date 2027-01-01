@@ -1,17 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { latestReleaseUrl, resolveLatestDownload } from "@/lib/latest-release";
-
-const PACKAGES = new Map([
-  [
-    "spo-explorer",
-    {
-      githubUrl:
-        "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
-      file: "helvety-spo-explorer-{version}.sppkg",
-    },
-  ],
-]);
+import { getAllProducts } from "@/lib/products";
 
 /**
  * Sends the visitor to the package in the newest GitHub release, whose file
@@ -22,14 +12,16 @@ export async function GET(
   context: { params: Promise<{ packageId: string }> }
 ) {
   const { packageId } = await context.params;
-  const source = PACKAGES.get(packageId);
+  const product = getAllProducts().find(
+    (item) => item.releasePackage?.id === packageId
+  );
 
-  if (!source) {
+  if (!product?.releasePackage) {
     return NextResponse.json({ error: "Package not found" }, { status: 404 });
   }
 
-  const url = await resolveLatestDownload(source, source);
-  return NextResponse.redirect(url ?? latestReleaseUrl(source), {
+  const url = await resolveLatestDownload(product, product.releasePackage);
+  return NextResponse.redirect(url ?? latestReleaseUrl(product), {
     headers: { "Cache-Control": "no-store, max-age=0" },
   });
 }

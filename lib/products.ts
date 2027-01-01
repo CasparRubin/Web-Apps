@@ -85,6 +85,7 @@ export interface Product {
   downloads?: readonly ProductDownload[];
   /** What to know before choosing one of the `downloads`. */
   downloadNote?: string;
+  releasePackage?: { id: string; file: string };
   githubUrl: string;
   intro: string;
   sections: ProductSection[];
@@ -893,6 +894,10 @@ export const PRODUCTS: readonly Product[] = [
       label: "Download .sppkg",
       href: "/solutions/api/packages/spo-explorer/download",
       external: true,
+    },
+    releasePackage: {
+      id: "spo-explorer",
+      file: "helvety-spo-explorer-{version}.sppkg",
     },
     githubUrl: "https://github.com/Helvety-by-Rubin/SharePoint-Online-Explorer",
     intro:
