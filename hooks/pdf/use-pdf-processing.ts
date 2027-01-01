@@ -9,7 +9,11 @@ import { DELAYS, TIMEOUTS } from "@/lib/pdf/constants";
 import { handleError } from "@/lib/pdf/error-handler";
 import { downloadBlob } from "@/lib/pdf/file-download";
 import { formatTimestamp } from "@/lib/pdf/pdf-helpers";
-import { createFileMap, createPageMap } from "@/lib/pdf/pdf-lookup-utils";
+import {
+  createFileMap,
+  createPageMap,
+  selectMergeSources,
+} from "@/lib/pdf/pdf-lookup-utils";
 import {
   mergePagesOnMainThread,
   mergePartialFailureMessage,
@@ -20,10 +24,7 @@ import { computeEffectiveRotation } from "@/lib/pdf/pdf-rotation-math";
 import { withTimeoutAndSignal } from "@/lib/pdf/timeout-utils";
 
 // Types
-import type {
-  WorkerSourceFile,
-  WorkerUnifiedPage,
-} from "@/lib/pdf/pdf-processing-worker-types";
+import type { WorkerSourceFile } from "@/lib/pdf/pdf-processing-worker-types";
 import type { PdfFile, UnifiedPage } from "@/lib/pdf/types";
 import type { PDFDocument } from "pdf-lib";
 
@@ -454,17 +455,11 @@ export function usePdfProcessing({
       } else {
         try {
           const workerClient = getWorkerClient();
+          const { pages, fileIds } = selectMergeSources(activePages, pageMap);
           const workerFiles = await Promise.all(
-            pdfFiles.map((pdfFile) =>
-              loadWorkerSourceFile(pdfFile, abortController.signal)
-            )
-          );
-          const workerPages: WorkerUnifiedPage[] = unifiedPages.map(
-            (entry) => ({
-              unifiedPageNumber: entry.unifiedPageNumber,
-              fileId: entry.fileId,
-              originalPageNumber: entry.originalPageNumber,
-            })
+            pdfFiles
+              .filter((file) => fileIds.has(file.id))
+              .map((file) => loadWorkerSourceFile(file, abortController.signal))
           );
 
           const response = await workerClient.postMessage(
@@ -472,7 +467,7 @@ export function usePdfProcessing({
               kind: "merge-pages",
               payload: {
                 files: workerFiles,
-                pages: workerPages,
+                pages,
                 activePageOrder: activePages,
                 pageRotations: currentRotations,
               },

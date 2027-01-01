@@ -6,6 +6,7 @@
 
 import { validateArray } from "./validation-utils";
 
+import type { WorkerUnifiedPage } from "./pdf-processing-worker-types";
 import type { PdfFile, UnifiedPage } from "./types";
 
 /**
@@ -113,4 +114,21 @@ export function createFileUrlMap(
     map.set(file.id, file.url);
   });
   return map;
+}
+
+/** Skip reading files with no remaining pages. The worker reports missing entries via activePageOrder. */
+export function selectMergeSources(
+  activePages: readonly number[],
+  pageMap: ReadonlyMap<number, UnifiedPage>
+): { pages: WorkerUnifiedPage[]; fileIds: Set<string> } {
+  const pages: WorkerUnifiedPage[] = [];
+  const fileIds = new Set<string>();
+  for (const unifiedPageNumber of activePages) {
+    const page = pageMap.get(unifiedPageNumber);
+    if (!page) continue;
+    const { fileId, originalPageNumber } = page;
+    pages.push({ unifiedPageNumber, fileId, originalPageNumber });
+    fileIds.add(fileId);
+  }
+  return { pages, fileIds };
 }
