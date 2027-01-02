@@ -17,7 +17,6 @@ import {
 import {
   COMPANY,
   CONTACT_EMAIL,
-  MAGUNA_COMMANDS,
   POWER_PLATFORM_CONFIGURATOR,
   SERVICE_AREA,
 } from "@/lib/config";
@@ -117,24 +116,11 @@ export default function PrivacyPage() {
             checks can be turned off. If you install it from the Microsoft
             Store, Microsoft delivers the updates instead.
           </li>
-          <li>
-            <strong className="text-foreground">Maguna:</strong> Desktop app
-            where model inference, prompts, conversations, attached images,
-            recordings and their transcripts, generated images, videos, music
-            and speech, voice reference clips, and scoped project files stay on
-            your device. It connects to Hugging Face when you download models,
-            and to GitHub to download its local engines and check for engine and
-            app updates. Automatic app update checks can be turned off. The
-            optional media pack downloads tools for music and local LoRA
-            training from GitHub and Python package repositories, including PyPI
-            and, on some systems, PyTorch. {MAGUNA_COMMANDS}
-          </li>
         </ul>
         <p className="text-muted-foreground text-sm leading-relaxed">
           <strong className="text-foreground">AI model training:</strong> We
-          never use files opened in PDF Tools, Image Editor, Screen Tools, or
-          Maguna to train AI models. You can choose to train a LoRA on your own
-          device in Maguna.
+          never use files opened in PDF Tools, Image Editor, or Screen Tools to
+          train AI models.
         </p>
       </LegalSection>
 
@@ -159,8 +145,8 @@ export default function PrivacyPage() {
               <TableRow>
                 <TableCell className="font-medium">GitHub Releases</TableCell>
                 <TableCell className="text-muted-foreground whitespace-normal">
-                  Public source repositories, SPO Explorer (.sppkg), Screen
-                  Tools installers, and Maguna installers.
+                  Public source repositories, SPO Explorer (.sppkg), and Screen
+                  Tools installers.
                 </TableCell>
               </TableRow>
               <TableRow>

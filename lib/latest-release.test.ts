@@ -56,12 +56,9 @@ describe("latest release downloads", () => {
     expect(await resolveLatestDownload(product, download)).toBeNull();
   });
 
-  it("offers Screen Tools and Maguna for Windows, macOS, and Linux", () => {
+  it("offers Screen Tools for Windows, macOS, and Linux", () => {
     const products = getAllProducts().filter((item) => item.downloads);
-    expect(products.map((item) => item.slug)).toEqual([
-      "helvety-screen-tools",
-      "maguna",
-    ]);
+    expect(products.map((item) => item.slug)).toEqual(["helvety-screen-tools"]);
     for (const { downloads = [] } of products) {
       expect(downloads.map((item) => item.platform)).toEqual([
         "windows",

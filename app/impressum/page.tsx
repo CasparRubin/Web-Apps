@@ -143,11 +143,6 @@ export default function ImpressumPage() {
             gallery, and PNG editor.
           </li>
           <li>
-            <strong className="text-foreground">Maguna</strong>: cross-platform
-            desktop harness for running open-weight chat, code, image, and
-            speech models locally.
-          </li>
-          <li>
             <strong className="text-foreground">SPO Explorer</strong>:
             SharePoint Framework navigation for sites you can access.
           </li>

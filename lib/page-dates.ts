@@ -7,13 +7,14 @@ import { getAllProducts } from "./products";
  * Products carry their own `updated` date in `products.ts`.
  */
 export const PAGE_UPDATED = {
-  home: "2026-12-28",
+  home: "2027-01-02",
+  solutions: "2027-01-02",
   about: "2026-12-28",
   pdf: "2026-12-28",
   imageEditor: "2026-12-28",
-  impressum: "2026-12-24",
-  privacy: "2027-01-01",
-  terms: "2026-12-24",
+  impressum: "2027-01-02",
+  privacy: "2027-01-02",
+  terms: "2027-01-02",
 } as const;
 
 /** Newest of the given dates and all product dates, for pages that list the products. */

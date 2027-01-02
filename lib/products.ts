@@ -1,7 +1,6 @@
 import {
   HELVETY_REPO_URL,
   IMAGE_FILE_SIZE_LIMIT_COPY,
-  MAGUNA_COMMANDS,
   PDF_WORKSPACE_LIMITS_COPY,
   POWER_PLATFORM_CONFIGURATOR,
 } from "./config";
@@ -21,7 +20,6 @@ export type ProductId =
   | "helvety-pdf"
   | "helvety-image-editor"
   | "helvety-screen-tools"
-  | "maguna"
   | "helvety-spo-explorer"
   | "helvety-power-platform-configurator";
 
@@ -307,188 +305,6 @@ export const PRODUCTS: readonly Product[] = [
         art: {
           src: "/screen-tools/art/gallery.webp",
           credit: "Caspar Wolf, Grindelwald",
-        },
-      },
-    ],
-  },
-  {
-    id: "maguna",
-    slug: "maguna",
-    name: "Maguna",
-    seoTitle: "Maguna: Run Open-Weight AI Models Locally",
-    tagline:
-      "Local desktop harness for open-weight chat, code, image, video & audio models",
-    shortDescription:
-      "Cross-platform desktop app for running open-weight chat, code, image, video, and audio models locally on your device with hardware-aware recommendations and scoped projects.",
-    category: "desktop",
-    categoryLabel: "Desktop App",
-    runsOn: "Windows, macOS & Linux",
-    platforms: ["Windows 10/11", "macOS 12+ (Apple Silicon)", "Linux"],
-    platformTargets: [
-      { id: "windows", label: "Windows 10/11" },
-      { id: "macos", label: "macOS 12+ (Apple Silicon)" },
-      { id: "linux", label: "Linux" },
-    ],
-    releaseDate: "2026-12-08",
-    updated: "2027-01-01",
-    license: "AGPL-3.0-or-later",
-    primaryAction: {
-      label: "Download on GitHub",
-      href: "https://github.com/Helvety-by-Rubin/Maguna/releases",
-      external: true,
-    },
-    downloads: [
-      {
-        platform: "windows",
-        label: "Windows",
-        file: "Maguna_{version}_x64-setup.exe",
-      },
-      {
-        platform: "macos",
-        label: "macOS",
-        file: "Maguna_{version}_aarch64.dmg",
-      },
-      {
-        platform: "linux",
-        label: "Linux",
-        file: "Maguna_{version}_amd64.AppImage",
-      },
-    ],
-    downloadNote: "The macOS version needs Apple Silicon.",
-    githubUrl: "https://github.com/Helvety-by-Rubin/Maguna",
-    intro:
-      "Chat, code, create images and videos, and work with audio using open-weight models that run on your own device. Free, without an account, and your prompts and files are not sent to Helvety.",
-    sections: [
-      {
-        heading: "Privacy by architecture",
-        kind: "paragraph",
-        body: `Inference runs 100% on your device via managed llama.cpp and stable-diffusion.cpp sidecars. No Helvety account exists and no prompts or files are sent to Helvety servers. Maguna connects to Hugging Face when you download models, and to GitHub to download its local engines and check for engine and app updates. Automatic app update checks can be turned off. The optional media pack downloads tools for music and local LoRA training. ${MAGUNA_COMMANDS}`,
-      },
-      {
-        heading: "Workflow highlights",
-        kind: "bullets",
-        items: [
-          "Managed llama.cpp and stable-diffusion.cpp sidecars with no Python or Docker setup.",
-          "Hardware-aware model library detecting NVIDIA GPU VRAM, Apple Silicon unified memory, and system RAM.",
-          "Curated open-weight catalog (Muse Glimmer 1.5, Qwen 4, Qwen 3.5, Gemma 4, Z-Image-Turbo, Kokoro, Qwen3-TTS, Cohere Transcribe 2.0) with resumable multi-shard downloads, custom Hugging Face URLs, and local .gguf import.",
-          "Chat, Translate, Q&A, Code, and Auto presets with per-conversation reasoning effort (Low, High, and Direct where the model supports it) and collapsible thought traces.",
-          "Image input: attach or paste up to 4 images per message when the loaded model can read them.",
-          "Local image and video generation, music, and text-to-speech with preset voices and optional voice cloning from a reference clip.",
-          "Speech-to-text for recordings in 14 languages with automatic language detection.",
-          "Attach project folders to limit where file tools can read and write. This limit does not apply to shell commands.",
-        ],
-      },
-      {
-        heading: "Distribution",
-        kind: "paragraph",
-        body: "Free with published source on GitHub under AGPL-3.0-or-later. Download the installer or portable build for your platform directly from GitHub Releases without creating an account.",
-      },
-    ],
-    features: [
-      "100% on-device inference via managed llama.cpp and stable-diffusion.cpp sidecars",
-      "Automatic NVIDIA GPU VRAM, Apple Silicon unified memory, and RAM detection",
-      "Curated GGUF catalog with resumable multi-shard Hugging Face downloads",
-      "Custom Hugging Face model URLs and local .gguf file import",
-      "Chat, Translate, Q&A, Code, and Auto presets",
-      "Image input for models that can read images",
-      "Local image, video, and music generation, text-to-speech, and speech-to-text",
-      "Per-conversation reasoning effort control with collapsible thought traces",
-      "Project folders with approval prompts in Code mode and automatic execution in Auto mode",
-      "Windows, macOS, and Linux builds",
-    ],
-    requirements: [
-      "Windows 10 or Windows 11 (x64)",
-      "macOS 12 or later (Apple Silicon)",
-      "Linux with AppImage support",
-      "8 GB+ RAM or VRAM depending on the chosen GGUF model",
-    ],
-    installationSteps: [
-      {
-        title: "Download",
-        description:
-          "Use the button for your system at the top of this page. You get the Windows setup, the macOS DMG, or the Linux AppImage of the latest version. A portable ZIP for Windows is with the release notes on GitHub.",
-      },
-      {
-        title: "Install",
-        description:
-          "On Windows, run the setup (no admin rights required) or extract the portable ZIP. On macOS, copy Maguna to Applications. On Linux, make the AppImage executable and run it.",
-      },
-      {
-        title: "Download or import a model",
-        description:
-          "Open Models in the sidebar, install the local engine, and download a model recommended for your device. You can also import a .gguf file you already have.",
-      },
-    ],
-    targetAudience: [
-      "Privacy-conscious users running local LLMs",
-      "Developers & engineers",
-      "Teams working with sensitive offline documents",
-    ],
-    shareImage: {
-      src: "/maguna/share.png",
-      alt: "Maguna answers a question about winter care for house plants with a table, using a model that runs on the device.",
-    },
-    tour: [
-      {
-        id: "chat",
-        label: "Chat",
-        heading: "Chat with a model on your device",
-        body: "Ask questions, translate, or draft text with open-weight models that run on your own hardware. Choose how much the model thinks before it answers, and add images if the model can read them.",
-        image: { src: "/maguna/chat.webp", width: 2560, height: 1440 },
-        alt: "A question about winter care for four plants, and the reply appearing as a table with light and water for each plant.",
-        video: "/maguna/chat.mp4",
-        art: {
-          src: "/maguna/art/chat.webp",
-          credit: "François Diday, Lake Lucerne near Brunnen, 1855",
-        },
-      },
-      {
-        id: "code",
-        label: "Code",
-        heading: "Let it work on your code, step by step",
-        body: "Attach the folders of a project and describe a change. In Code mode, review each proposed edit or command before it runs. Auto mode skips this step.",
-        image: { src: "/maguna/code.webp", width: 2560, height: 1440 },
-        alt: "Maguna reads a file in a small project, shows the proposed edit before and after, and waits for Approve or Reject.",
-        video: "/maguna/code.mp4",
-        art: {
-          src: "/maguna/art/code.webp",
-          credit: "François Diday, Wetterhorn",
-        },
-      },
-      {
-        id: "images",
-        label: "Images",
-        heading: "Create images from a description",
-        body: "Describe a picture, choose its format, and generate it on your device. Earlier images stay in the history next to it.",
-        image: { src: "/maguna/images.webp", width: 2560, height: 1440 },
-        alt: "A generated picture of a sunlit plant shop with ferns and olive trees, next to a history of earlier images.",
-        art: {
-          src: "/maguna/art/images.webp",
-          credit: "François Diday, Alpine Landscape with Lake, 1852",
-        },
-      },
-      {
-        id: "speech",
-        label: "Speech",
-        heading: "Turn text into speech, and speech into text",
-        body: "Generate speech in ten languages, with preset voices or a voice from a short reference clip. Transcribe recordings in 14 languages, with automatic language detection.",
-        image: { src: "/maguna/speech.webp", width: 2560, height: 1440 },
-        alt: "The Speech page with a French sentence ready to generate, and finished recordings in English and German below it.",
-        art: {
-          src: "/maguna/art/speech.webp",
-          credit: "François Diday, Lake Brienz with Figures in a Ferry Boat",
-        },
-      },
-      {
-        id: "models",
-        label: "Models",
-        heading: "Find a model that fits your device",
-        body: "Maguna checks your graphics card and memory, then marks the models that fit and the ones it recommends. Download them from Hugging Face, or import your own .gguf files.",
-        image: { src: "/maguna/models.webp", width: 2560, height: 1440 },
-        alt: "The Models page with the detected graphics card and memory, the local engines, and models marked as fitting in video memory or recommended.",
-        art: {
-          src: "/maguna/art/models.webp",
-          credit: "François Diday, Rosenlaui, 1841",
         },
       },
     ],

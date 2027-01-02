@@ -7,7 +7,10 @@ import { getAllProducts } from "@/lib/products";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: latestWithProducts(PAGE_UPDATED.home) },
-    { url: `${SITE_URL}/solutions`, lastModified: latestWithProducts() },
+    {
+      url: `${SITE_URL}/solutions`,
+      lastModified: latestWithProducts(PAGE_UPDATED.solutions),
+    },
     ...getAllProducts().map((product) => ({
       url: `${SITE_URL}/solutions/${product.slug}`,
       lastModified: product.updated,

@@ -67,11 +67,6 @@ export default function TermsPage() {
             application for screenshots, screen videos, Live Draw, Live Cursor,
             and PNG editing.
           </li>
-          <li>
-            <strong className="text-foreground">Maguna:</strong> Desktop
-            application for running open-weight chat, code, image, and speech
-            models locally on your device.
-          </li>
         </ul>
       </LegalSection>
 
@@ -88,8 +83,8 @@ export default function TermsPage() {
       <LegalSection id="local-tools" title="4. Your Content & Local Tools">
         <p className="text-muted-foreground text-sm leading-relaxed">
           You remain solely responsible for files you open in PDF Tools, Image
-          Editor, Screen Tools, or Maguna. Keep backups of important files.
-          Local browser tools can lose unsaved work if the tab closes.
+          Editor, or Screen Tools. Keep backups of important files. Local
+          browser tools can lose unsaved work if the tab closes.
         </p>
       </LegalSection>
 
